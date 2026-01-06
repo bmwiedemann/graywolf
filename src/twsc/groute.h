@@ -145,4 +145,6 @@ EXTERN IPBOXPTR *impFeedsG ;
 
 #undef EXTERN  
 
+SEGBOXPTR makeseg( PINBOXPTR lowptr , PINBOXPTR highptr );
+
 #endif /* GLOBE_H */

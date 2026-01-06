@@ -133,13 +133,13 @@ void TWtoggleColors()
     /* initialization complete */
 
     if( answer = TWdialog( fieldS, "colors", NULL ) ){
-	if( answer[3].bool ){
+	if( answer[3].boolx ){
 	    TWarb_fill( TRUE ) ;
 	} else {
 	    TWarb_fill( FALSE ) ;
 	}
 	for( i = 7, color = 0; i < numfields; i +=3 ){
-	    if( answer[i].bool ){
+	    if( answer[i].boolx ){
     		colorOn[++color] = TRUE ;
 	    } else {
     		colorOn[++color] = FALSE ;

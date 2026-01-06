@@ -94,10 +94,10 @@ REVISIONS:  Nov  5, 1988 - free violations and modified position of
 void compact( BOOL compactFlag )
 {
   char filename[LRECL] ;
-  char *Yrelpath() ;
+  char *Yrelpath(char *, char *) ;
   char *pathname ;
   char *twdir ;       /* path of TimberWolf directory */
-  char *getenv() ;    /* used to get TWDIR environment variable */
+  char *getenv(const char *) ;    /* used to get TWDIR environment variable */
   char buffer[LRECL], *bufferptr ;
   char **tokens ;     /* for parsing file */
   INT  numtokens, line ;

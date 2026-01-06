@@ -50,7 +50,7 @@ REVISIONS:  Dec  7, 1990 - add | for National.
 #define END(v) (v-1 + sizeof(v) / sizeof( v[0] ) ) /* for table lookup */
 
 static INT screen() ;
-static void check_line_count() ;
+static void check_line_count(char *) ;
 static INT line_countS = 0 ;
 
 static int yylook(void);

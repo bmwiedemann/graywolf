@@ -101,14 +101,14 @@ static BOOL determine_sideS = TRUE ;   /* normally determine side */
 
 
 
-static void output_corners();
-static void output_class_orient();
-static void output_pins();
-static void output_side_n_space();
-static void output_pad_groups();
-static void output_fixed();
+static void output_corners(CELLBOXPTR);
+static void output_class_orient(CELLBOXPTR);
+static void output_pins(CELLBOXPTR);
+static void output_side_n_space(CELLBOXPTR);
+static void output_pad_groups(CELLBOXPTR);
+static void output_fixed(CELLBOXPTR);
 static void create_pl1();
-static void print_four_corners();
+static void print_four_corners(FILE *fp, CELLBOXPTR);
 static void create_pin();
 
 

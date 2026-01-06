@@ -169,7 +169,7 @@ Function:
     Returns data (interger or pointer) stored on card.  
 */
 
-extern VOID Ydeck_dump ( P2( YDECK *deckPtr, VOID (*userPrint)() ) );
+extern VOID Ydeck_dump ( P2( YDECK *deckPtr, VOID (*userPrint)(void *) ) );
 /*
 Arguments:
     YDECK *deckPt ;
@@ -178,7 +178,7 @@ Function:
     For each data item in the deck, call the user print function.
 */
 
-extern VOID Ydeck_empty( P2( YDECK *deck, VOID (*userDelete)() ) ) ;
+extern VOID Ydeck_empty( P2( YDECK *deck, VOID (*userDelete)(void *) ) ) ;
 /* 
 Arguments:
     YDECK *deck ;
@@ -189,7 +189,7 @@ Function:
     Should be used if deck is to be used again.
 */
 
-extern VOID Ydeck_free( P2( YDECK *deck, VOID (*userDelete)() ) ) ;
+extern VOID Ydeck_free( P2( YDECK *deck, VOID (*userDelete)(void *) ) ) ;
 /* 
 Arguments:
     YDECK *deck ;

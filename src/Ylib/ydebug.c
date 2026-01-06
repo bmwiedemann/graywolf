@@ -170,7 +170,7 @@ BOOL flag ;
 
     if( flag ){
 	/* initialize tree of routine name */
-	YRBTREE_INIT( debug_treeS, compare_routine );
+	YRBTREE_INIT( debug_treeS, (void *)compare_routine );
 	line = 0 ;
 	if( fp = TWOPEN( DBGFILE, "r", NOABORT ) ){
 	    while( bufferptr=fgets(buffer,LRECL,fp )){

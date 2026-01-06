@@ -50,7 +50,7 @@ REVISIONS:  Oct 6, 1988 - fixed sign mistake in INTEGER & FLOAT
 #define PADTOKENOFFSET(v)  ( &(v[6]) )  /* 6 because 6 pad tokens */
 
 static INT screen() ;
-static void check_line_count() ;
+static void check_line_count(char *) ;
 
 static int yylook(void);
 static int yyback(int *p, int m);
@@ -141,7 +141,6 @@ static struct rw_table {  /* reserved word table */
 static INT screen() 
 {
     INT c ;
-    char *Ystrclone() ;
     struct rw_table  *low = rwtable,        /* ptr to beginning */
 		     *mid ,  
 		     *high = END(rwtable) ;   /* ptr to end */

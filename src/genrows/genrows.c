@@ -116,7 +116,7 @@ static INT feed_lengthS = 0 ;       /* length of feeds */
 
 static YTREEPTR tile_memoryG ;
 static void reset_tile_parameters();
-static INT compare_tiles();
+static INT compare_tiles(TILE_BOX *, TILE_BOX *);
 void grid_rows();
 void set_spacing();
 void init_vertex_list(INT left, INT bottom, INT right, INT top );
@@ -145,7 +145,7 @@ void init_data_structures()
     limitMergeG = FALSE;
     spacingG = 1 ;
     memoryG = TRUE ;
-    tile_memoryG = Yrbtree_init( compare_tiles ) ;
+    tile_memoryG = Yrbtree_init( (void *)compare_tiles ) ;
 } /* end init_data_structures */
 
 void set_feed_length( percent )
@@ -1808,8 +1808,8 @@ void check_overlap()
     INT match ;
     MACRO_TILE *tilea ;
     MACRO_TILE *tileb ;
-    INT projectX() ;
-    INT projectY() ;
+    INT projectX(INT,INT,INT,INT) ;
+    INT projectY(INT,INT,INT,INT) ;
 
     invalidG = FALSE ;
     for( macro = 1; macro <= num_macrosG; macro++ ){

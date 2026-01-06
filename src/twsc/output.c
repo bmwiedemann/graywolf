@@ -71,7 +71,6 @@ REVISIONS:  July 15, 1989
 #include <yalecad/message.h>
 
 /* external functions */
-char *strtok(); /* added 06/01/90 sury */
 INT comparex() ;
 
 /* global variables */

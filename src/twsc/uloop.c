@@ -146,12 +146,12 @@ extern BOOL no_feed_estG ;
 extern BOOL good_initial_placementG ;
 
 /* function calls */
-DOUBLE expected_svalue() ;
-DOUBLE expected_value() ;
-DOUBLE partition() ;
-DOUBLE compute_and_combination() ;
-DOUBLE combination() ;
-INT eval_ratio() ;
+DOUBLE expected_svalue(INT, INT, INT, INT) ;
+DOUBLE expected_value(INT, INT, INT, INT) ;
+DOUBLE partition(INT, INT, INT, INT) ;
+DOUBLE compute_and_combination(INT C , INT k , INT p , INT R) ;
+DOUBLE combination(INT numerator, INT denominator) ;
+INT eval_ratio(DOUBLE *t) ;
 void rowcon();
 
 INT tw_frozen(INT cost );
@@ -212,7 +212,7 @@ INT m1,m2, trials ;
 INT num_accepts , gate_switches , gate_attempts ;
 INT last_flips , delta_func , delta_time ;
 INT temp_timer, time_to_update ; /* keeps track of when to update T */
-DOUBLE iter_time, accept_deviation, calc_acceptance_ratio() ;
+DOUBLE iter_time, accept_deviation, calc_acceptance_ratio(DOUBLE) ;
 DOUBLE num_time, num_func ;
 DOUBLE calc_time_factor() ; 
 /* 

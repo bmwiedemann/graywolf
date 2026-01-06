@@ -58,6 +58,8 @@ REVISIONS:  Dec  8, 1989 - now write temp file to be moved later so
 #include <yalecad/file.h>
 #include <yalecad/message.h>
 #include <yalecad/debug.h>
+#include <yalecad/program.h>
+#include <yalecad/string.h>
 #include "globals.h"
 
 #define EXPECTEDMEMORY  (1024 * 1024)  /* 1M should be enough */
@@ -69,7 +71,6 @@ void syntax(void);
 int main(int argc, char ** argv)
 {
 
-  char *YinitProgram(), *Ystrclone() ;
   char filename[LRECL] ;
   char filename2[LRECL] ;
   char *ptr ;

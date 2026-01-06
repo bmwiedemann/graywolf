@@ -78,7 +78,7 @@ YHASHPTR Yhash_table_create( numentries )
 INT numentries ;
 {
     YHASHPTR  hashtable ;
-    INT Yhash_table_size() ;
+    INT Yhash_table_size(INT) ;
 
     hashtable = YMALLOC( 1, YHASHBOX ) ;
     hashtable->size = tablesize = Yhash_table_size( numentries ) ;
@@ -97,7 +97,7 @@ YHASHPTR  hashtable ;
 
 void Yhash_table_delete(hashtable, userdelete )
 YHASHPTR  hashtable ;
-INT  (*userdelete)() ;
+INT  (*userdelete)(void *) ;
 {
     INT i ;
     YTABLEPTR hptr , zapptr ;

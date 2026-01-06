@@ -122,7 +122,7 @@ void adapt_wire_estimator()
     INT *sidepins ;         /* array holding #pins for side */
     INT    l, r, b, t ;     /* the global position of the rtiles */
     INT solved ;	    /* status of gsl_linalg_SV_solve */
-    INT *find_pin_sides() ; /* find number of pins on all sides */
+    INT *find_pin_sides(INT) ; /* find number of pins on all sides */
     char filename[LRECL] ;  /* output the results of the SVD fit */
     FILE  *fp ;             /* write out the results */
     gsl_matrix *A ;              /* the matrix holding x y positions */

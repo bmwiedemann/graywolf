@@ -114,7 +114,7 @@ INT cell_rt ; /* cell on right (top) for  vert (horz) channel */
     static int edgeCountS = 0 ;  /* current number of edges */
     ADJPTR newfE,  /* new forward edge */
            temp ;  /* temporary pointer to relink adjacency list */
-    ADJPTR findAdjPtr() ; /* returns an edge given two nodes */
+    ADJPTR findAdjPtr(INT,INT) ; /* returns an edge given two nodes */
     INFOPTR iptr ; /* store this only once for each edge */
 
     /* form an undirected graph */

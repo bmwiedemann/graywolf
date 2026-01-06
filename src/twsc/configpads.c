@@ -200,7 +200,6 @@ BOOL retain_pad_groups ;
     INT moveable_ccw ;             /* size of pad to be moved ccw */
     INT side_open[5] ;             /* whether side has been processed */
     INT sort_overflow[5] ;         /* index for sorted overflow */
-    INT compare_overflow() ;       /* sort the sides for overflow */
     PADBOXPTR padptr ;             /* current pad info */
 
     /* first accummulate the sum of all the pads on a given side */

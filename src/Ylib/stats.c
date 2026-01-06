@@ -93,7 +93,7 @@ FILE *fout ;
     DOUBLE	scale		;
     DOUBLE	run_time	;
 
-    char *YcurTime();	/* Forward declaration */
+    char *YcurTime(INT *);	/* Forward declaration */
 
     struct rusage	rusage	;
     struct rlimit 	rlp	;

@@ -62,7 +62,6 @@ INT enough_built_in_feedG ;
 /* global references */
 extern INT *rowfeed_penaltyG ;
 extern BOOL absolute_minimum_feedsG ;
-SEGBOXPTR makeseg() ;
 
 /* static definitions */
 static PINBOXPTR   *vertexS ;

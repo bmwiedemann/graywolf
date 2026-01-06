@@ -7,6 +7,6 @@ DATE:	    Tue Mar  3 16:01:25 EST 1992
 #define YQUICKSORT_H
 
 
-extern VOID Yquicksort( P4(VOIDPTR base, INT n, INT size, INT (*compare)() ) ) ;
+extern VOID Yquicksort( P4(VOIDPTR base, INT n, INT size, INT (*compare)(char *, char *) ) ) ;
 
 #endif /* YQUICKSORT_H */

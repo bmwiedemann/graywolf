@@ -66,6 +66,7 @@ REVISIONS:  Jun 21, 1990 - added graphics abort macro.
 #include <yalecad/message.h>
 #include <yalecad/colors.h>
 #include <yalecad/draw.h>
+#include <yalecad/system.h>
 #include <yalecad/relpos.h>
 
 
@@ -112,7 +113,7 @@ static INT  drawNetS = 0 ; /* draw nets 0:none 1...n:net >numnets:all */
 static INT  pinsizeS ;     /* size of the pin */
 
 
-static void draw_fs();
+static void draw_fs(CBOXPTR);
 extern VOID draw_a_cell( INT );
 extern void draw_the_data() ;
 void graphics_dump();
@@ -128,7 +129,6 @@ INT windowId ;
 {
 
     char *host ;
-    char *Ygetenv() ;
     extern INT horizontal_track_pitchG ;
     extern INT vertical_track_pitchG ;
 
@@ -431,7 +431,7 @@ void draw_the_data()
     INT  layer ;
     INT last_cell ;     /* end of cells to be drawn */
     PINBOXPTR  curPin ;
-    char *pinname, *find_layer( /* pinname, layer */ ) ;
+    char *pinname;
 
     if( avoidDump || !(doGraphicsG) || !(initS) ){
 	return ;

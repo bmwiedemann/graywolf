@@ -61,7 +61,7 @@ void Ylog_msg( message )
 char *message ;
 {
     INT timestamp ;           /* seconds since Jan 1, 1970 */
-    char *time, *YcurTime() ; /* YcurTime returns ASCII time string */
+    char *time, *YcurTime(INT *) ; /* YcurTime returns ASCII time string */
     char filename[LRECL] ;    /* log file name */
     FILE *fp ;                /* logfile */
 
@@ -77,7 +77,7 @@ char *design ;
 char *message ;
 {
     INT timestamp ;           /* seconds since Jan 1, 1970 */
-    char *time, *YcurTime() ; /* YcurTime returns ASCII time string */
+    char *time, *YcurTime(INT *) ; /* YcurTime returns ASCII time string */
     char filename[LRECL] ;    /* log file name */
     FILE *fp ;                /* logfile */
 

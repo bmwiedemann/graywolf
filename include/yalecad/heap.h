@@ -32,7 +32,7 @@
 *****************************************************************************/
 
 typedef struct heap {
-  INT (*heap_cmp)();
+  INT (*heap_cmp)(void *, void *);
   struct heap_el *top;
 } YHEAP, *YHEAPPTR;
 
@@ -57,7 +57,7 @@ typedef struct heap {
  ************************************************************************/
 
 extern YHEAPPTR Yheap_init();
-extern YHEAPPTR Yheap_init_with_parms(P1(INT (*fn)()));
+extern YHEAPPTR Yheap_init_with_parms(P1(INT (*fn)(void *, void *)));
 extern VOID Yheap_empty(P1(YHEAPPTR));
 extern VOID Yheap_free(P1(YHEAPPTR));
 extern VOID Yheap_insert(P2(YHEAPPTR, VOIDPTR));

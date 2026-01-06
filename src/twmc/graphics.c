@@ -167,12 +167,12 @@ static BOOL drawFS = FALSE ;
 /* Forward references */
 
 INT draw_the_data() ;
-static void draw_fs();
-static void edit_cell();
-static void edit_field_string();
-static void edit_field_case();
-static void fix_the_cell();
-static void fix_the_cell2();
+static void draw_fs(CELLBOXPTR);
+static void edit_cell(INT);
+static void edit_field_string(TWDIALOGPTR, INT, char *);
+static void edit_field_case(TWDIALOGPTR, INT, INT);
+static void fix_the_cell(INT);
+static void fix_the_cell2(INT);
 
 void set_graphics_wait_menu( TWMENUBOX menus[] );
 void twmc_draw_a_cell( int cell );
@@ -299,8 +299,8 @@ void process_graphics()
     char leftNotRight2[2]; /* reference to left or right side of core */
     char bottomNotTop2[2]; /* reference to bottom or top of core */
     DOUBLE scale ;      /* scale wireestimation */
-    DOUBLE eval_ratio() ;/* returns a double */
-    DOUBLE calc_core_factor() ; /* calculate new core */
+    DOUBLE eval_ratio(INT) ;/* returns a double */
+    DOUBLE calc_core_factor(DOUBLE) ; /* calculate new core */
 
     if(!(doGraphicsG)){
 	return ;
@@ -1194,12 +1194,12 @@ INT cell ;
     if( answer = TWdialog( dialogS, DIALOGNAME, NULL) ) {
 
 	/* if answer field has changed update position */
-	if( answer[XCENTERF].bool ){
+	if( answer[XCENTERF].boolx ){
 	    /* the xcenter has changed */
 	    ptr->xcenter = atoi( answer[XCENTERF].string ) ;
 	    movedCellS = TRUE ;
 	} 
-	if( answer[YCENTERF].bool ){
+	if( answer[YCENTERF].boolx ){
 	    /* the ycenter has changed */
 	    ptr->ycenter = atoi( answer[YCENTERF].string ) ;
 	    movedCellS = TRUE ;
@@ -1207,7 +1207,7 @@ INT cell ;
 #ifdef TI
 	/* check orientation fields */
 	for( i = 0; i <= 7; i++ ){
-	    if( answer[ORIENTBASE+i].bool ){
+	    if( answer[ORIENTBASE+i].boolx ){
 		ptr->orient = ice2tw(i+1) ;
 		break ;
 	    }
@@ -1215,7 +1215,7 @@ INT cell ;
 #else 
 	/* check orientation fields */
 	for( i = 0; i <= 7; i++ ){
-	    if( answer[ORIENTBASE+i].bool ){
+	    if( answer[ORIENTBASE+i].boolx ){
 		ptr->orient = i ;
 		break ;
 	    }
@@ -1224,7 +1224,7 @@ INT cell ;
 	/* check for valid orientation fields */
 	for( i = 0; i <= 7; i++ ){
 	    offset = VALIDSPACE * i ;
-	    if( answer[VALIDF+offset+1].bool ){
+	    if( answer[VALIDF+offset+1].boolx ){
 		ptr->orientList[i] = TRUE ;
 	    } else {
 		ptr->orientList[i] = FALSE ;
@@ -1247,13 +1247,13 @@ INT cell ;
 	    movedCellS = TRUE ;
 	}
 
-	if( answer[FIXEDF+1].bool ){
+	if( answer[FIXEDF+1].boolx ){
 	    /* this means fixed has been requested */
 	    if(!(ptr->fixed)){
 		fix_the_cell( cell ) ;
 		fix_the_cell2( cell ) ;
 	    }
-	} else if( answer[FIXEDF+2].bool ){
+	} else if( answer[FIXEDF+2].boolx ){
 	    /* this means fixed wants to be off */
 	    if( ptr->fixed ){
 		/* it is on turn it off */

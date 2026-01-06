@@ -59,6 +59,8 @@ REVISIONS:  Dec  8, 1989 - now write temp file to be moved later so
 #include <yalecad/cleanup.h>
 #include <yalecad/file.h>
 #include <yalecad/message.h>
+#include <yalecad/program.h>
+#include <yalecad/string.h>
 #include <yalecad/debug.h>
 #include "globals.h"
 #include "output.h"
@@ -74,7 +76,6 @@ void syntax(void);
 int main(int argc, char **argv)
 {
 
-  char *YinitProgram(), *Ystrclone() ;
   char filename[LRECL] ;
   char command[LRECL] ;
   char *ptr ;
@@ -82,7 +83,7 @@ int main(int argc, char **argv)
   void yaleIntro() ;
   int  debug ;
   FILE *fp ;
-  char *twdir, *Ygetenv() ;
+  char *twdir;
 
   /* start up cleanup handler */
   YINITCLEANUP( argv[0], NULL, MAYBEDUMP ) ;

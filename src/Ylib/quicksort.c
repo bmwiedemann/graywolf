@@ -46,10 +46,10 @@
 static  INT	qsz;			/* size of each record */
 static  INT	thresh;			/* THRESHold in chars */
 static  INT	mthresh;		/* MTHRESHold in chars */
-static  INT	(*compare_fun)();	/* comparison function */
+static  INT	(*compare_fun)(char *, char*);	/* comparison function */
 
 
-static void qst();
+static void qst(char*, char*);
 
 
 #define         compar(a,b)  (  (*compare_fun)(a,b) )
@@ -60,7 +60,7 @@ VOID Yquicksort(base, n, size, compare )
 	char	*base;
 	INT	n;
 	INT	size;
-	INT     (*compare)() ;
+	INT     (*compare)(char *, char*) ;
 {
 
 	register char c, *i, *j, *lo, *hi;

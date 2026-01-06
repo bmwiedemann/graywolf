@@ -116,7 +116,6 @@ INT pathcount , shortest_cell , count, length ;
 INT layer ;
 PATHPTR path ;
 GLISTPTR net_of_path ;
-extern char *find_layer() ;
 char *pinname ;
 
 blkleftG = INT_MAX ;

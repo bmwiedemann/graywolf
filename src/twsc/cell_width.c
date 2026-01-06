@@ -72,8 +72,8 @@ DATE:	    July 26, 1991
 
 extern INT extra_cellsG ;
 
-static INT compare_cell_length();
-static void read_pads(); 
+static INT compare_cell_length(CBOXPTR, CBOXPTR);
+static void read_pads(FILE *); 
 
 
 
@@ -134,7 +134,7 @@ TestTree    = (CBOXPTR) Ysafe_malloc( sizeof(CBOX) );
 
 
 /*------ Initialize and build the tree ------*/
-CellTree = Yrbtree_init(compare_cell_length);
+CellTree = Yrbtree_init((void *)compare_cell_length);
 for(cell = 1; cell <= numcellsG - extra_cellsG ; cell++){
 
    acellptr = carrayG[cell];                /*----Get the pointer----*/

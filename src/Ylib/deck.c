@@ -210,7 +210,7 @@ INT Ydeck_notEmpty( deckPtr )
 /* remove all cards from the deck */
 /*--------------------------------*/
 VOID Ydeck_empty(deckPtr,userDelete)
-     VOID (*userDelete)();
+     VOID (*userDelete)(void *);
      YDECK *deckPtr;
 {
   VOIDPTR deckData;
@@ -232,7 +232,7 @@ VOID Ydeck_empty(deckPtr,userDelete)
 /*-----------------------------------------*/
 VOID Ydeck_free(deckPtr,userDelete)
      YDECK *deckPtr;
-     VOID (*userDelete)();
+     VOID (*userDelete)(void *);
 {
   Ydeck_empty(deckPtr,userDelete);
   YFREE(deckPtr);
@@ -243,7 +243,7 @@ VOID Ydeck_free(deckPtr,userDelete)
 /*-------------------------------------------------*/
 VOID Ydeck_dump( deckPtr, userPrint ) 
      YDECK *deckPtr ;
-     VOID (*userPrint)();
+     VOID (*userPrint)(void *);
 {
   
   fprintf( stderr,"%d cards\n",deckPtr->size);

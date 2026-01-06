@@ -115,7 +115,7 @@ REVISIONS:  July 21, 1988 - reversed order of softpin and aspect ratio
 #define TMIN      1E-6
 #define HOWMANY   0
 
-extern INT pick_position() ;
+extern INT pick_position(INT *, INT *, INT, INT) ;
 /* ----------------------------------------------------------------- 
    important global definitions - defined in custom.h 
    MOVEBOXPTR *old_aposG, *new_aposG, *old_bposG, *new_bposG ;
@@ -167,7 +167,7 @@ static DOUBLE avg_dfuncS ;  /* average random delta wirelength */
 
 
 
-static void output_move_table();
+static void output_move_table(INT *, INT *, DOUBLE *);
 
 
 
@@ -194,8 +194,8 @@ INT limit ;
 
 CELLBOXPTR acellptr , bcellptr ;
 DOUBLE range , newAspect ;
-DOUBLE calc_core_factor(), calc_lap_factor() ;
-DOUBLE calc_time_factor() ;
+DOUBLE calc_core_factor(DOUBLE), calc_lap_factor(DOUBLE) ;
+DOUBLE calc_time_factor(DOUBLE) ;
 DOUBLE percentDone ;
 DOUBLE coin_toss ;
 INT a , b ;
@@ -217,10 +217,10 @@ BOOL checkbinList() ;
 /* temperature control definitions */
 INT         m1 = 1, m2 = 1;
 DOUBLE      dCp = 0.0;
-DOUBLE      temp, eval_ratio() ;
+DOUBLE      temp, eval_ratio(INT) ;
 
 INT temp_timer, time_to_update ; /* keeps track of when to update T */
-DOUBLE iter_time, accept_deviation, calc_acceptance_ratio() ;
+DOUBLE iter_time, accept_deviation, calc_acceptance_ratio(DOUBLE) ;
 
 INT old_time, old_func ; /* keep track of previous value of penalties */
 INT delta_time, delta_func ; /* delta penalties */

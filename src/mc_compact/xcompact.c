@@ -72,7 +72,7 @@ void buildXGraph()
     int i ;                    /* counter */
     int overlapx ;             /* overlap conditions in x direction */
     int overlapy ;             /* overlap conditions in y direction */
-    int sortbyXY() ;           /* sort the tiles X then Y */
+    int sortbyXY(COMPACTPTR *,COMPACTPTR *) ;           /* sort the tiles X then Y */
     int left, right ;          /* coordinates of tiles */
     int bottom, top ;          /* coordinates of tiles */
     BOOL firstPick ;           /* TRUE if first picket which matches */

@@ -69,7 +69,6 @@ REVISIONS:  Jun 19, 1989 - shortened designName to $ for substitution.
 BOOL executePgm( adjptr )
 ADJPTR adjptr ;
 {
-    char *Yfixpath() ;               /* get full pathname */
     char command[LRECL] ;
     char window_name[LRECL] ;        /* the window name */
     OBJECTPTR obj ;                  /* current object */

@@ -77,7 +77,6 @@ void auto_flow()
 {
 
     ADJPTR     adjptr ;         /* current edge in graph */
-    ADJPTR     make_decision(); /* decides which way to travel */
     OBJECTPTR  o ;              /* current object */
 
     objectS = STARTOBJECT ;
@@ -129,8 +128,6 @@ void auto_flow()
 void exec_single_prog()
 {
     ADJPTR     adjptr ;         /* current edge in graph */
-    ADJPTR     get_edge_from_user(); /* decides which way to travel */
-    ADJPTR     findEdge() ;     /* find the edge for the given nodes */
     OBJECTPTR  o ;              /* current object */
     char       filename[LRECL] ;/* buffer for filename */
     FPTR       fdepend ;        /* current file in question */
@@ -200,7 +197,7 @@ ADJPTR adjptr ;
     INT        input_time ;     /* last input file which was modified */
     INT        output_time ;    /* first output file */
     INT        ftime ;          /* time file was modified */
-    INT        YgetFileTime() ; /* returns last time file was modified */
+    INT        YgetFileTime(char *) ; /* returns last time file was modified */
     char       filename[LRECL] ;/* buffer for filename */
     FPTR       fdepend ;        /* current file in question */
     BOOL       needtoExecute ;  /* TRUE if an output file doesnt exist */

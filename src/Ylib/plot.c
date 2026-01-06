@@ -69,7 +69,7 @@ static INT gfilenoS = 0 ;
 static BOOL graphFilesS = TRUE ;
 
 
-static INT findType();
+static INT findType(char **, INT);
 
 void Yplot_control( toggle )
 BOOL toggle ;

@@ -97,6 +97,8 @@ REVISIONS:  Oct 20, 1990 - fixed problem with graphics close.
 #include <signal.h>
 #include <yalecad/cleanup.h>
 #include <yalecad/message.h>
+#include <yalecad/program.h>
+#include <yalecad/string.h>
 
 #include "config-build.h"
 
@@ -161,21 +163,18 @@ int main(int argc , char *argv[])
 
 
   FILE *fp ;
-  DOUBLE quality_value();
   char filename[LRECL] ;
   INT ll, rr, bb, tt ;
   INT bdxlen , bdylen ;
   INT block ;
-  INT yaleIntro() ;
+  VOID yaleIntro() ;
   INT cx, cy, cl, cr, cb, ct, cell ;
   char *ptr ;
-  char *Ystrclone() ;
   BOOL debug ;
   BOOL parasite ;
   BOOL windowId ;
   BOOL verbose ;
   INT arg_count ;
-  char *Ygetenv() ;
 
   /* ********************** start initialization *********************** */
   /* start up cleanup handler */

@@ -79,8 +79,8 @@ REVISIONS:  Dec  3, 1988 - completed timing driven code.
 
 /* Forward declarations */
 
-INT dcalc_min_path_len();
-INT dcalc_max_path_len();
+INT dcalc_min_path_len(INT);
+INT dcalc_max_path_len(INT);
 void add2path_set( INT path );
 void clear_path_set();
 

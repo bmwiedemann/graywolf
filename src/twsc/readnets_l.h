@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "yalecad/string.h"
 # define U(x) ((x)&0377)
 # define NLSTATE yyprevious=YYNEWLINE
 # define BEGIN yybgin = yysvec + 1 +
@@ -52,7 +53,7 @@ REVISIONS:  Mar 29, 1989 - added to TimberWolfSC.
 #define END(v) (v-1 + sizeof(v) / sizeof( v[0] ) ) /* for table lookup */
 
 static INT screen() ;
-static void check_line_count() ;
+static void check_line_count(char *) ;
 
 static int yylook(void);
 static int yyback(int *p, int m);
@@ -137,7 +138,6 @@ static INT screen()
     struct rw_table  *low = rwtable,        /* ptr to beginning */
 		     *mid ,  
 		     *high = END(rwtable) ;   /* ptr to end */
-    char *Ystrclone() ;
 
     /* binary search to look thru table to find pattern match */
     while( low <= high){

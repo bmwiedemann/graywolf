@@ -143,7 +143,7 @@ static TWDIALOGPTR  fieldS ;         /* the current dialog array */
 static INT world2pix_x(int) ;
 static INT world2pix_y(int) ;
 static INT world2fonty(int) ;
-static INT pixlen() ;
+static INT pixlen(INT) ;
 static void set_stipple_font( P2(BOOL stippleOn, INT font_change ) ) ;
 static void debug_dialog( P1( TWDIALOGPTR fieldp ) ) ;
 static void check_cases( P3( TWDIALOGPTR fieldp, INT select, dialog_callback_t user_function )) ;
@@ -307,7 +307,7 @@ dialog_callback_t user_function ;
 	    /* initial on button of a case switch */
 	    ASSERTNCONT( fptr->group > 0 && fptr->group < numwinS,
 		"TWdialog", "init_switch out of bounds\n" ) ;
-	    dataS[fptr->group].bool = TRUE ;
+	    dataS[fptr->group].boolx = TRUE ;
 	}
     }
     /* now raise all the subwindows */
@@ -446,7 +446,7 @@ dialog_callback_t user_function ;
 				0L, world2fonty( 0L ),
 				dptr->string, 
 				strlen(dptr->string)) ;
-			} else if( dptr->bool ){
+			} else if( dptr->boolx ){
 			    /* a case switch that is on */
 			    XFillRectangle( dpyS,win, 
 				contextArrayS[fptr->color],
@@ -563,9 +563,9 @@ dialog_callback_t user_function ;
 	dptr = &(dataS[i]) ;
 	if( fptr->group == group ){
 	    if( i == select ){
-		dptr->bool = TRUE ;
+		dptr->boolx = TRUE ;
 	    } else {
-		dptr->bool = FALSE ;
+		dptr->boolx = FALSE ;
 	    }
 	}
     }
@@ -607,7 +607,7 @@ static void draw_fields( TWDIALOGPTR fieldp )
 		dptr->string, strlen(dptr->string)) ;
 	} else if( fptr->type == BUTTONTYPE ){
 	    XClearWindow( dpyS, winS[i] ) ;
-	    if( dptr->bool ){
+	    if( dptr->boolx ){
 		/* true initially */
 		XFillRectangle( dpyS,winS[i], contextArrayS[fptr->color],
 		    0,0,
@@ -708,7 +708,7 @@ static void edit_field( INT field, Window win, XEvent event, dialog_callback_t u
     finish = FALSE ;
     press = TRUE ; /* initially we got a keyboard event */
     /* tell user data has changed */
-    dptr->bool = TRUE ;
+    dptr->boolx = TRUE ;
     do {
 	if( press ){
 	    /* initialize buffer */

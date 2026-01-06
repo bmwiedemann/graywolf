@@ -38,7 +38,7 @@ typedef struct tree *YTREEPTR ;
 #define	SEARCH_CLOSEST		3
 
 /* ******************* BINARY TREE INCLUDE FILES ****************** */
-extern YTREEPTR Yrbtree_init( P1(INT (*compare_func)() ) ) ;
+extern YTREEPTR Yrbtree_init( P1(INT (*compare_func)(void*, void*) ) ) ;
 /* 
 Arguments:
     INT compare_func() ;
@@ -195,7 +195,7 @@ Function:
 */
 
 extern VOID Yrbtree_interval_free( P4(YTREEPTR tree, VOIDPTR low_key,
-				VOIDPTR high_key, VOID (*userDelete)()) );
+				VOIDPTR high_key, VOID (*userDelete)(void *)) );
 /* 
 Arguments:
     YTREEPTR tree ;
@@ -208,7 +208,7 @@ Function:
     See below for an example.
 */
 
-extern BOOL Yrbtree_delete( P3(YTREEPTR tree,  VOIDPTR key, VOID (*userDelete)() ) ) ;
+extern BOOL Yrbtree_delete( P3(YTREEPTR tree,  VOIDPTR key, VOID (*userDelete)(void *) ) ) ;
 /* 
 Arguments:
     YTREEPTR tree ;
@@ -237,7 +237,7 @@ Function:
     Returns 1 if successful, 0 otherwise.
 */
 
-extern BOOL Yrbtree_deleteCurrentInterval(P2(YTREEPTR tree,VOID (*userDelete)()));
+extern BOOL Yrbtree_deleteCurrentInterval(P2(YTREEPTR tree,VOID (*userDelete)(void *)));
 /*
 Function:
    While in an interval loop, deletes the current element.  This allows
@@ -246,7 +246,7 @@ Function:
    how it is used.
 */
 
-extern BOOL Yrbtree_deleteCurrentEnumerate(P2(YTREEPTR tree,VOID (*userDel)()));
+extern BOOL Yrbtree_deleteCurrentEnumerate(P2(YTREEPTR tree,VOID (*userDel)(void *)));
 /*
 Function:
    Like Yrbtree_deleteCurrentInterval, this routine is call from inside an
@@ -256,7 +256,7 @@ Function:
    function.  See the rbtree test program to see how it is used.
 */
 
-extern VOID Yrbtree_empty( P2(YTREEPTR tree, VOID (*userDelete)() ) ) ;
+extern VOID Yrbtree_empty( P2(YTREEPTR tree, VOID (*userDelete)(void *) ) ) ;
 /*
 Arguments:
    YTREEPTR tree;
@@ -266,7 +266,7 @@ Function:
    unallocated using userDelete function
 */
 
-extern VOID Yrbtree_free( P2(YTREEPTR tree, VOID (*userDelete)() ) ) ;
+extern VOID Yrbtree_free( P2(YTREEPTR tree, VOID (*userDelete)(void *) ) ) ;
 /*
 Arguments:
    YTREEPTR tree;
@@ -282,7 +282,7 @@ Function:
    Find the total elements in the tree.
 */
 
-extern INT(*Yrbtree_get_compare( P1(YTREEPTR tree) ))() ;
+extern INT(*Yrbtree_get_compare( P1(YTREEPTR tree) ))(void *, void*) ;
 /*
 Function:
    Returns a pointer to the tree's comparison function.
@@ -346,21 +346,21 @@ Function:
    Enumerate the tree in reverse order.
 */
 
-extern VOID Yrbtree_dump( P2(YTREEPTR tree, VOID (*print_key)() )) ;
+extern VOID Yrbtree_dump( P2(YTREEPTR tree, VOID (*print_key)(char *) )) ;
 /*
 Function:
    Dump the contents of a tree.  Print keys takes one argument,
    a key.
 */
 
-extern VOID Yrbtree_resort( P2(YTREEPTR tree, INT (*compare_func)() )) ;
+extern VOID Yrbtree_resort( P2(YTREEPTR tree, INT (*compare_func)(void*, void*) )) ;
 /*
 Function:
    Takes a tree and resorts the tree with a new comparison function.
    All search markers are reset to NIL.
 */
 
-extern YTREEPTR Yrbtree_copy( P2(YTREEPTR tree,INT (*compare_func)() ) );
+extern YTREEPTR Yrbtree_copy( P2(YTREEPTR tree,INT (*compare_func)(void*, void*) ) );
 /*
 Function:
    Make a copy of a tree sorted with the given comparison function.

@@ -88,9 +88,9 @@ typedef struct graph {
   YDECKPTR primeDeck;         /* Edges with which to prime steiner tree */
   int flags;
   INT size;                   /* any metric by which the graph is measured */
-  INT (*userEdgeWeight)();    /* user routine to get an edge's weight */
-  VOID (*userDrawEdge)();     /* user routine to draw edges */
-  VOID (*userDrawNode)();     /* user routine to draw edges */
+  INT (*userEdgeWeight)(void *);    /* user routine to get an edge's weight */
+  VOID (*userDrawEdge)(void *, INT);     /* user routine to draw edges */
+  VOID (*userDrawNode)(void *, INT);     /* user routine to draw edges */
 } YGRAPH, *YGRAPHPTR ;
 
 typedef struct graph_node {
@@ -133,8 +133,8 @@ typedef struct graph_edge {
 static INT dfs_timeS;  /* time variable used by depth first search */
 static YGRAPHPTR graphS;
 static INT bestSpanDistanceS;  /* span of last required path found */
-static VOID (*userNodeFreeS)();
-static VOID (*userEdgeFreeS)();
+static VOID (*userNodeFreeS)(void *);
+static VOID (*userEdgeFreeS)(void *);
 
 /*---------------------------------------------------------
   static prototypes
@@ -315,9 +315,9 @@ static VOID graph_node_free(nodePtr)
   -------------------------------------------------------------*/
 YGRAPHPTR Ygraph_init( user_compare_node, user_compare_edge,
                        user_edge_weight, flags )
-     INT (*user_compare_node)();
-     INT (*user_compare_edge)();
-     INT (*user_edge_weight)();
+     INT (*user_compare_node)(void *, void*);
+     INT (*user_compare_edge)(void *, void*);
+     INT (*user_edge_weight)(void *);
      INT flags ;             /* Directed edges, redundant edges, etc. */
 {
   YGRAPHPTR graph ;      /* the current tree being built */
@@ -356,14 +356,14 @@ YGRAPHPTR Ygraph_init( user_compare_node, user_compare_edge,
   --------------------------------------------------*/
 VOID Ygraph_empty(graph,userNodeDelete,userEdgeDelete)
      YGRAPHPTR graph;
-     VOID (*userNodeDelete)();  /* user function to free node data */
-     VOID (*userEdgeDelete)();  /* user function to free edge data */
+     VOID (*userNodeDelete)(void *);  /* user function to free node data */
+     VOID (*userEdgeDelete)(void *);  /* user function to free edge data */
 {
 
   userEdgeFreeS = userEdgeDelete;
   userNodeFreeS = userNodeDelete;
 
-  Yrbtree_empty( graph->edgeTree, graph_edge_free );
+  Yrbtree_empty( graph->edgeTree, (void *)graph_edge_free );
   Yrbtree_empty( graph->nodeTree, graph_node_free );
 }
 
@@ -372,8 +372,8 @@ VOID Ygraph_empty(graph,userNodeDelete,userEdgeDelete)
   --------------------------------------------------*/
 VOID Ygraph_free(graph,userNodeDelete,userEdgeDelete)
      YGRAPHPTR graph;
-     VOID (*userNodeDelete)();  /* user function to free node data */
-     VOID (*userEdgeDelete)();  /* user function to free edge data */
+     VOID (*userNodeDelete)(void *);  /* user function to free node data */
+     VOID (*userEdgeDelete)(void *);  /* user function to free edge data */
 {
   
   Ydset_free(graph->sourceSet,NULL);
@@ -661,8 +661,8 @@ YNODEPTR  Ygraph_nodeInsert( graph, nodeData)
 VOID Ygraph_nodeDelete(graph,node,userNodeFree,userEdgeFree)
      YGRAPHPTR graph;
      YNODEPTR node;
-     VOID (*userNodeFree)();
-     VOID (*userEdgeFree)();
+     VOID (*userNodeFree)(void *);
+     VOID (*userEdgeFree)(void *);
 {
   YEDGEPTR edge;
   YNODEPTR node2;
@@ -728,7 +728,7 @@ VOID Ygraph_nodeDelete(graph,node,userNodeFree,userEdgeFree)
 VOID Ygraph_edgeDelete(graph,edge,userEdgeFree)
      YGRAPHPTR graph;
      YEDGEPTR  edge;
-     VOID (*userEdgeFree)();
+     VOID (*userEdgeFree)(void *);
 {
   YEDGEPTR edge2;
 
@@ -1244,8 +1244,8 @@ YGRAPHPTR Ygraph_copy( graph )
   YGRAPHPTR    newGraph;
   YEDGEPTR edge;
   YNODEPTR node;
-  INT (*nodeComp)();
-  INT (*edgeComp)();
+  INT (*nodeComp)(void *, void *);
+  INT (*edgeComp)(void *, void *);
   
   edgeComp = Yrbtree_get_compare(graph->edgeTree);
   nodeComp = Yrbtree_get_compare(graph->nodeTree);
@@ -2419,8 +2419,8 @@ YGRAPHPTR Ygraph_steiner(graph,maxImproves)
   YDSETPTR dset;
   YDSETPTR saveSourceSet;
   YGRAPHPTR steinerGraph;
-  INT (*compareEdge)();
-  INT (*compareNode)();
+  INT (*compareEdge)(void *, void*);
+  INT (*compareNode)(void *, void*);
   int done = FALSE;
   
   /* first run a sanity on the graph */
@@ -3013,8 +3013,8 @@ int Ygraph_verify(graph)
   ---------------------------------------------------------*/
 VOID Ygraph_dump(graph,printNode,printEdge)
   YGRAPHPTR graph;
-  VOID (*printNode)();
-  VOID (*printEdge)();
+  VOID (*printNode)(void *);
+  VOID (*printEdge)(void *);
 {
   YEDGEPTR edge;
   YNODEPTR node;
@@ -3059,8 +3059,8 @@ VOID Ygraph_dump(graph,printNode,printEdge)
   ---------------------------------------------------------*/
 VOID Ygraph_drawFunctions(graph,userNodeDraw, userEdgeDraw)
      YGRAPHPTR graph;
-     VOID (*userNodeDraw)();
-     VOID (*userEdgeDraw)();
+     VOID (*userNodeDraw)(void *, INT);
+     VOID (*userEdgeDraw)(void *, INT);
 {
   graph->userDrawNode = userNodeDraw;
   graph->userDrawEdge = userEdgeDraw;
@@ -3069,7 +3069,7 @@ VOID Ygraph_drawFunctions(graph,userNodeDraw, userEdgeDraw)
 /*---------------------------------------------------------
   Get the current edge weight function
   ---------------------------------------------------------*/
-INT (*Ygraph_getEdgeWeightFunction(graph))()
+INT (*Ygraph_getEdgeWeightFunction(graph))(void *)
      YGRAPHPTR graph;
 {
   return( graph->userEdgeWeight );
@@ -3080,7 +3080,7 @@ INT (*Ygraph_getEdgeWeightFunction(graph))()
   ---------------------------------------------------------*/
 VOID Ygraph_setEdgeWeightFunction(graph,userEdgeWeight)
      YGRAPHPTR graph;
-     INT (*userEdgeWeight)();
+     INT (*userEdgeWeight)(void *);
 {
   graph->userEdgeWeight = userEdgeWeight;
 }

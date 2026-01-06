@@ -224,12 +224,12 @@ VOID (*_TWdrawArb)(P3( INT ref_num, INT color, char *label )) ;
 
 
 /* the local routines seen by the routines in this file only */
-static VOID drawDRect() ;
-static VOID drawWRect() ;
-static VOID drawDArb() ;
-static VOID drawWArb() ;
-static VOID drawDLine() ;
-static VOID drawWLine() ;
+static VOID drawDRect(INT, INT, INT, INT, INT, INT, char *) ;
+static VOID drawWRect(INT, INT, INT, INT, INT, INT, char *) ;
+static VOID drawDArb(INT, INT, char*) ;
+static VOID drawWArb(INT, INT, char*) ;
+static VOID drawDLine(INT, INT, INT, INT, INT, INT, char *) ;
+static VOID drawWLine(INT, INT, INT, INT, INT, INT, char *) ;
 static VOID initcolors( P2(char **desiredColorArray,INT  numC ) ) ;
 static void closeFrame(P1(void)) ;
 static VOID set_viewing_transformation() ;
@@ -315,7 +315,7 @@ static  BOOL frameOpenS ;     /* tells whether frame files are open */
 BOOL TWcheckServer()
 {
     char *hostmon ;
-    char *Ygetenv() ;
+    char *Ygetenv(char *) ;
 
     /* get host name from environment variable */
     if(!(hostmon = Ygetenv("DISPLAY"))) {
@@ -418,7 +418,7 @@ INT (*refresh_func)() ;
     XEvent event ;            /* describes event */
     char *font ;              /* user font request */
     char *hostmon ;           /* the host name of display */
-    char *Ygetenv() ;         /* get the environment variables */
+    char *Ygetenv(char *) ;         /* get the environment variables */
     char *reply ;             /* get xdefaults */
     INT depth;
     BOOL saveflag ;

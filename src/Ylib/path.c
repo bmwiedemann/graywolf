@@ -60,7 +60,7 @@ REVISIONS:  Sep 15, 1989 - replaced which with my own version.
 #undef  LRECL
 #define LRECL	BUFSIZ
 
-static char *getpath ();
+static char *getpath (char *);
 
 /* it is up to user to free memory */
 char *Yfixpath(given_path, fileNotDir ) /* fix a path to get rid of .. */
@@ -74,11 +74,11 @@ BOOL fileNotDir; /* tells whether path is file or directory */
     char cur_dir[LRECL] ;     /* current working directory */
     char temp[LRECL] ;        /* temporary buffer */
     char *usrpath ;           /* the users environment path */
-    char *getenv() ;          /* get the users environment path */
+    char *getenv(const char *name) ;          /* get the users environment path */
     char *result ;            /* the final result */
     char *rest ;              /* the rest of the string */
     char *user ;              /* the user */
-    char *Yrelpath() ;        /* get relative path */
+    char *Yrelpath(char *, char *) ;        /* get relative path */
     char **tokens ;           /* tokenizer */
 
     /* get the current working directory */
@@ -159,7 +159,7 @@ BOOL fileNotDir; /* tells whether path is file or directory */
 }
 
 #include <pwd.h>
-struct passwd *getpwnam();
+struct passwd *getpwnam(const char *);
 char *getlogin();
 
 static char *getpath(user)     /* get path of home directory */

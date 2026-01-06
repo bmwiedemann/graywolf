@@ -69,8 +69,8 @@ INT *count , different , cnum , c2num , *arraynet ;
 INT num_nets , tot_cels ;
 DOUBLE C , C1 , C2 , C3 , wireRatio ;
 PINBOXPTR pinptr ;
-INT comparex() ;
-DOUBLE weight_past_runs( /* wireRatio */ ) ;
+INT comparex(INT *, INT *) ;
+DOUBLE weight_past_runs( double wireRatio ) ;
 
 count  = (INT *) Ysafe_malloc( (1 + numcellsG) * sizeof( INT ) ) ;
 number = (INT **) Ysafe_malloc( (1 + numnetsG) * sizeof( INT *) ) ;
@@ -154,7 +154,7 @@ for( net = 1 ; net <= numnetsG ; net++ ) {
 }
 num = arraynet[0] ;
 arraynet[0] = arraynet[ arraynet[0] ] ;
-Yquicksort( (char *) arraynet ,  num , sizeof( INT ), comparex  ) ;
+Yquicksort( (char *) arraynet ,  num , sizeof( INT ), (void *)comparex  ) ;
 /*  sorted: most occurrences first  */
 
 num = 0 ;

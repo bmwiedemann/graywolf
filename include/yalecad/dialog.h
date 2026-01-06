@@ -29,7 +29,7 @@ typedef struct {
 typedef struct {
     INT   type ;
     char  *string ;
-    BOOL  bool ;
+    BOOL  boolx ;
 } TWDRETURNBOX, *TWDRETURNPTR ;
 
 typedef void (*dialog_callback_t)(TWDRETURNPTR, INT);

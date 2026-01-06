@@ -57,8 +57,8 @@ REVISIONS:  Sun Jan 20 21:34:36 PST 1991 - ported to AIX.
 
 static INT compare_pads();
 static INT sort_by_pos();
-static void install_pad_groups();
-static void permute_pads();
+static void install_pad_groups(PADBOXPTR, INT*);
+static void permute_pads(PADBOXPTR);
 
 
 

@@ -44,7 +44,7 @@ CONTENTS:   INT unet( antrmptr )
 		PINBOXPTR antrmptr ;
 	    statice check_validbound( dimptr , termptr , nextptr )
 		DBOXPTR dimptr ;
-		TEBOXPTR termptr , nextptr ;
+		PINBOXPTR termptr , nextptr ;
 	    static wire_boundary1( netptr )
 		NETBOXPTR netptr ;
 	    static wire_boundary2( c , netptr )
@@ -71,9 +71,9 @@ static INT kS ;
 
 
 
-static void check_validbound();
-static void wire_boundary2();
-static void wire_boundary1();
+static void check_validbound(NETBOXPTR, PINBOXPTR, PINBOXPTR);
+static void wire_boundary2(INT, NETBOXPTR);
+static void wire_boundary1(NETBOXPTR);
 
 
 

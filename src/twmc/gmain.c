@@ -87,10 +87,10 @@ void gmain( BOOL updateNotChan )
   /* if updateNotChan true update routing tiles otherwise normal */
 {
   char filename[LRECL] ;
-  char *Yrelpath() ;
+  char *Yrelpath(char *, char *) ;
   char *pathname ;
   char *twdir ;       /* path of TimberWolf directory */
-  char *getenv() ;    /* used to get TWDIR environment variable */
+  char *getenv(const char *) ;    /* used to get TWDIR environment variable */
   INT  windowId ;     /* windowId of current window */
   char buffer[LRECL], *bufferptr ;
   char **tokens ;     /* for parsing file */

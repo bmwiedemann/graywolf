@@ -92,8 +92,8 @@ static int xcS, ycS, orientS ;
 static INT minXS, maxXS, minYS, maxYS ;
 static INT newbinpenalS ;
 static INT xcostS, ycostS ;
-static void (*calc_Bins)() ;/* remember which bin function */
-static INT (*wire_est)() ; /* remember which wire estimation function */
+static void (*calc_Bins)(MOVEBOXPTR *) ;/* remember which bin function */
+static INT (*wire_est)(MOVEBOXPTR, INT, INT) ; /* remember which wire estimation function */
 
 /* global references */
 extern INT wireestxy( P3(MOVEBOXPTR pos,INT xc, INT yc) ) ;

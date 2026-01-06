@@ -122,24 +122,24 @@ static TWDIALOGPTR macro_dialogS ;
 
 #include <menus.h>
 
-static void draw_tile();
-static void draw_macro();
-static void draw_fs();
+static void draw_tile(TILE_BOX *);
+static void draw_macro(INT, INT);
+static void draw_fs(MACROPTR);
 static void last_chance();
 static void no_move_message();
-static void save_for_do();
+static void save_for_do(INT);
 static void update_macro();
 static void graphics_dump();
-static INT pick_macro();
-static TILE_BOX *pick_tile();
+static INT pick_macro(char *);
+static TILE_BOX *pick_tile(char *);
 static ROW_BOX *pick_row();
-static BOOL edit_tiles();
-static void edit_macro();
-static void update_vertices();
-static void rotate_vertices();
-static void find_nearest_corner();
-static void highlight_corner();
-static void outm();
+static BOOL edit_tiles(TILE_BOX *);
+static void edit_macro(int, int, int);
+static void update_vertices(INT, INT, INT);
+static void rotate_vertices(MACROPTR, INT);
+static void find_nearest_corner(INT, INT, INT, INT*, INT*);
+static void highlight_corner(INT, INT, INT);
+static void outm(INT, char *, char *);
 
 /* forward declarations */
 void edit_row(ROW_BOX* rowptr );
@@ -151,9 +151,6 @@ char *argv[] ;
 {
 
     char *host ;
-    char *Ygetenv() ;
-    void draw_the_data() ;
-
 
     if( !(graphicsG) ){
 	return ;
@@ -509,7 +506,7 @@ process_graphics()
     INT minlength ;     /* minimum length of a tile */
     DOUBLE tempf ;      /* user reply transformed to float */
     /* static INT pick_macro(); */ /* get macro from user */
-    INT pick_macro(); /* get macro from user */
+    INT pick_macro(char *); /* get macro from user */
     char *reply ;       /* user reply to a querry */
     char filename[LRECL];/* file name */
     BOOL ok ;           /* loop until this value is true */
@@ -517,7 +514,7 @@ process_graphics()
     FILE *fp ;          /* restore file */
     TILE_BOX *tile ;    /* traverse list of tiles */
     /* static TILE_BOX *pick_tile() ; */ /* used to pick a tile */
-    TILE_BOX *pick_tile() ; /* used to pick a tile */
+    TILE_BOX *pick_tile(char *) ; /* used to pick a tile */
     TILE_BOX *cur_tile ; /* currently lit up tile */
     /* static ROW_BOX *pick_row() ; */ /* used to pick a row */
     ROW_BOX *pick_row() ; /* used to pick a row */
@@ -1520,8 +1517,8 @@ INT field ;
     case NOFORCECASE:
 	sprintf( answer[STARTF].string, "%d", selected_tileS->llx + spacingG ) ;
 	sprintf( answer[MAXF].string, "%d", selected_tileS->urx - spacingG ) ;
-	answer[STARTF].bool = TRUE ;
-	answer[MAXF].bool = TRUE ;
+	answer[STARTF].boolx = TRUE ;
+	answer[MAXF].boolx = TRUE ;
 	break ;
     case ROWF:
 	row_height = get_row_height( answer ) ;
@@ -1688,20 +1685,20 @@ TILE_BOX *tile ;
 
     if( answer = TWdialog( dialogS, "genrows", update_tile_data ) ){
 	/* must be the number of the case field */
-	if( answer[LEGALCASE].bool ){
+	if( answer[LEGALCASE].boolx ){
 	    /* the tile is legal */
 	    tile->illegal = FALSE ;
-	} else if( answer[ILLEGALCASE].bool ){
+	} else if( answer[ILLEGALCASE].boolx ){
 	    tile->illegal = TRUE ;
 	}
-	if( answer[MIRRORCASE].bool ){
+	if( answer[MIRRORCASE].boolx ){
 	    tile->mirror = TRUE ;
-	} else if( answer[NOMIRRORCASE].bool ){
+	} else if( answer[NOMIRRORCASE].boolx ){
 	    tile->mirror = FALSE ;
 	}
-	if( answer[FORCECASE].bool ){
+	if( answer[FORCECASE].boolx ){
 	    tile->force = TRUE ;
-	} else if( answer[NOFORCECASE].bool ){
+	} else if( answer[NOFORCECASE].boolx ){
 	    tile->force = FALSE ;
 	    if( old_force != tile->force ){
 		/* only do this on a change */
@@ -1709,7 +1706,7 @@ TILE_BOX *tile ;
 		tile->max_length = tile->urx - tile->llx - 2 * spacingG ;
 	    }
 	}
-	if( answer[ROWF].bool ){
+	if( answer[ROWF].boolx ){
 	    /* means the user change the field */
 	    temp = get_row_height( answer ) ;
 	    if( temp <= 0 ){
@@ -1717,7 +1714,7 @@ TILE_BOX *tile ;
 	    }
 	    tile->actual_row_height = temp ;
 	}
-	if( answer[MAXROWF].bool ){
+	if( answer[MAXROWF].boolx ){
 	    /* means the user change the field */
 	    rows = atoi( answer[MAXROWF].string ) ;
 	    if( rows < 0 ){ 
@@ -1738,7 +1735,7 @@ TILE_BOX *tile ;
 	    tile->numrows = rows ;
 	    tile->channel_separation = sep ;
 	}
-	if( answer[NUMROWF].bool ){
+	if( answer[NUMROWF].boolx ){
 	    /* means the user change the field */
 	    rows = atoi( answer[NUMROWF].string ) ;
 	    if( rows < 0 ){ 
@@ -1759,7 +1756,7 @@ TILE_BOX *tile ;
 		tile->numrows = max_rows ;
 	    }
 	}
-	if( answer[MINF].bool ){
+	if( answer[MINF].boolx ){
 	    /* means the user change the field */
 	    temp = atoi( answer[MINF].string ) ;
 	    if( temp <= 0 ){
@@ -1769,7 +1766,7 @@ TILE_BOX *tile ;
 	    }
 	    tile->min_length = temp ;
 	}
-	if( answer[MAXF].bool ){
+	if( answer[MAXF].boolx ){
 	    /* means the user change the field */
 	    temp = atoi( answer[MAXF].string ) ;
 	    if( temp < tile->llx  ){
@@ -1784,7 +1781,7 @@ TILE_BOX *tile ;
 	    }
 	    tile->max_length = temp - tile->llx - tile->row_start ;
 	}
-	if( answer[STARTF].bool ){
+	if( answer[STARTF].boolx ){
 	    /* means the user change the field */
 	    temp = atoi( answer[STARTF].string ) ;
 	    if( temp < tile->llx ){
@@ -1807,11 +1804,11 @@ TILE_BOX *tile ;
 		"Note:resetting maximum length of row." ) ;
 	    }
 	}
-	if( answer[SEPF].bool ){
+	if( answer[SEPF].boolx ){
 	    /* means the user change the field */
 	    tile->channel_separation = get_row_sep( answer ) ;
 	}
-	if( answer[CLASSF].bool ){
+	if( answer[CLASSF].boolx ){
 	    /* means the user change the field */
 	    temp = atoi( answer[CLASSF].string ) ;
 	    if( temp <= 0 ){
@@ -1887,7 +1884,7 @@ ROW_BOX *rowptr ;
 
     /* Now call the dialog box */
     if( answer = TWdialog( row_dialogS, "row", NULL ) ){
-	if( answer[CLASS_F].bool ){
+	if( answer[CLASS_F].boolx ){
 	    /* means the user change the field */
 	    temp = atoi( answer[CLASS_F].string ) ;
 	    if( temp <= 0 ){
@@ -1896,9 +1893,9 @@ ROW_BOX *rowptr ;
 	    }
 	    rowptr->class = temp ;
 	}
-	if( answer[MIRRORCASE_F].bool ){
+	if( answer[MIRRORCASE_F].boolx ){
 	    rowptr->mirror = TRUE ;
-	} else if( answer[NOMIRRORCASE_F].bool ){
+	} else if( answer[NOMIRRORCASE_F].boolx ){
 	    rowptr->mirror = FALSE ;
 	}
     }
@@ -1957,14 +1954,14 @@ INT field ;
 	pos = atoi( answer[XPOSF].string ) ;
 	pos += deltax ;
 	sprintf( answer[XPOSF].string, "%d", pos ) ;
-	answer[XPOSF].bool = TRUE ;
+	answer[XPOSF].boolx = TRUE ;
 	sprintf( answer[DELTAXF].string, "0" ) ;
     }
     if( deltay != 0 ){
 	pos = atoi( answer[YPOSF].string ) ;
 	pos += deltay ;
 	sprintf( answer[YPOSF].string, "%d", pos ) ;
-	answer[YPOSF].bool = TRUE ;
+	answer[YPOSF].boolx = TRUE ;
 	sprintf( answer[DELTAYF].string, "0" ) ;
     }
 } /* end update_macro_data */
@@ -2008,7 +2005,7 @@ static void edit_macro(int macro,int xoff, int yoff )
     old_orient = macroArrayG[selectMacroS]->orient ;
 
     if( answer = TWdialog( macro_dialogS, "macro", update_macro_data )){
-	if( answer[XPOSF].bool ){
+	if( answer[XPOSF].boolx ){
 	    /* means the user change the field */
 	    pos = atoi( answer[XPOSF].string ) ;
 	    /* calculate the new center of the macro */
@@ -2016,7 +2013,7 @@ static void edit_macro(int macro,int xoff, int yoff )
 	} else {
 	    x = mptr->xcenter ;
 	}
-	if( answer[YPOSF].bool ){
+	if( answer[YPOSF].boolx ){
 	    /* means the user change the field */
 	    pos = atoi( answer[YPOSF].string ) ;
 	    /* calculate the new center of the macro */

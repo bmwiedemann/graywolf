@@ -73,8 +73,6 @@ REVISIONS:
 
 /* #define NSC */
 
-char *strtok() ;
-
 /* global variables */
 extern INT *root_G ;
 extern INT *count_G ;
@@ -83,7 +81,6 @@ extern INT *father_G ;
 extern INT Max_numPinsG ;
 extern BOOL new_row_formatG ;
 extern PINBOXPTR *vertex_G ;
-extern char *find_layer() ;
 
 /* static definitions */
 static INT vtxS ;
@@ -94,12 +91,12 @@ static INT *rite_edgeS ;
 static INT *left_edgeS ;
 static FILE *fpS ;
 
-static void do_outpins();
-static void do_vertical_channel();
-static void do_left_vertical_channel();
-static void do_right_vertical_channel();
-static void do_bottom_channel();
-static void do_top_channel();
+static void do_outpins(PINBOXPTR, int);
+static void do_vertical_channel(PINBOXPTR);
+static void do_left_vertical_channel(PINBOXPTR);
+static void do_right_vertical_channel(PINBOXPTR);
+static void do_bottom_channel(PINBOXPTR);
+static void do_top_channel(PINBOXPTR);
 
 void old_outpins()
 {
@@ -282,7 +279,8 @@ int flag ;
 {
 
 
-int x , y , channel , pinloc , group_number , layer , i ;
+int x , y , channel , pinloc , group_number , i ;
+INT layer;
 CBOXPTR cellptr ;
 PADBOXPTR pptr ;
 char *pinname , *tmp_pinname ;
@@ -645,7 +643,8 @@ PINBOXPTR core_ptr ;
 SEGBOXPTR segptr ;
 ADJASEG *adj ;
 PADBOXPTR pptr ;
-int group_number , layer , i ;
+int group_number , i ;
+INT layer;
 int length ;
 char *tmp_pinname ;
 char master_name[128] , pin_id[128] , tmp_name[128] ;
@@ -711,7 +710,8 @@ PINBOXPTR core_ptr ;
 SEGBOXPTR segptr ;
 ADJASEG *adj ;
 PADBOXPTR pptr ;
-int a , group_number , layer , i ;
+int a , group_number , i ;
+INT layer;
 char *tmp_pinname ;
 int length ;
 char master_name[128] , pin_id[128] , tmp_name[128] ;
@@ -772,7 +772,8 @@ for( adj = ptr->adjptr->next ; adj ; adj = adj->next ) {
 static void do_bottom_channel( ptr )
 PINBOXPTR ptr ;
 {
-int x , y , group_number , layer , i ;
+int x , y , group_number , i ;
+INT layer;
 char *tmp_pinname ;
 ADJASEG *adj ;
 SEGBOXPTR segptr ;
@@ -854,7 +855,8 @@ for( adj = ptr->adjptr->next ; adj ; adj = adj->next ) {
 static void do_top_channel( ptr )
 PINBOXPTR ptr ;
 {
-int x , y , group_number , layer , i ;
+int x , y , group_number , i ;
+INT layer;
 char *tmp_pinname ;
 ADJASEG *adj ;
 SEGBOXPTR segptr ;

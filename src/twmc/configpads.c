@@ -196,7 +196,7 @@ BOOL retain_pad_groups ;
     INT moveable_ccw ;             /* size of pad to be moved ccw */
     INT side_open[5] ;             /* whether side has been processed */
     INT sort_overflow[5] ;         /* index for sorted overflow */
-    INT compare_overflow() ;       /* sort the sides for overflow */
+    INT compare_overflow(INT *, INT*) ;       /* sort the sides for overflow */
     PADBOXPTR padptr ;             /* current pad info */
 
     /* first accummulate the sum of all the pads on a given side */
@@ -243,7 +243,7 @@ BOOL retain_pad_groups ;
 	sort_overflow[i] = i ;
 	side_open[i] = TRUE ;
     }
-    Yquicksort( &(sort_overflow[1]), 4, sizeof(INT), compare_overflow );
+    Yquicksort( &(sort_overflow[1]), 4, sizeof(INT), (void*)compare_overflow );
     for( i = 1; i <= 4; i++ ){
 	side = sort_overflow[i] ;
 	side_open[side] = FALSE ;

@@ -71,7 +71,7 @@ ERRORPTR buildYGraph()
     int i ;                    /* counter */
     int overlapx ;             /* overlap conditions in x direction */
     int overlapy ;             /* overlap conditions in y direction */
-    int sortbyYX() ;           /* sort the tiles Y then X */
+    int sortbyYX(COMPACTPTR *,COMPACTPTR *) ;           /* sort the tiles Y then X */
     int left, right ;          /* coordinates of tiles */
     int bottom, top ;          /* coordinates of tiles */
     BOOL firstPick ;           /* TRUE if first picket which matches */

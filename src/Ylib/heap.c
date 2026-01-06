@@ -112,8 +112,8 @@ typedef struct heap_el {
  *  									*
  ************************************************************************/
 static VOID free_all_els(P1(HEAP_EL));
-static HEAP_EL meld(P3(HEAP_EL, HEAP_EL, INT (*cmp)()));
-static HEAP_EL mesh(P3(HEAP_EL, HEAP_EL, INT (*cmp)()));
+static HEAP_EL meld(P3(HEAP_EL, HEAP_EL, INT (*cmp)(void *, void*)));
+static HEAP_EL mesh(P3(HEAP_EL, HEAP_EL, INT (*cmp)(void *, void*)));
 static YHEAPPTR allocate_heap();
 static HEAP_EL allocate_heap_el();
 static VOID free_heap(P1(YHEAPPTR));
@@ -155,7 +155,7 @@ static long heap_els_allocated = 0L;
   YHEAPPTR tmp;
   
   tmp = allocate_heap();
-  tmp->heap_cmp = Yheap_cmp_num;
+  tmp->heap_cmp = (void *)Yheap_cmp_num;
   return tmp;
 }   /*  heap_create  */
 
@@ -172,7 +172,7 @@ static long heap_els_allocated = 0L;
   *****************************************************************************/
 
 extern YHEAPPTR Yheap_init_with_parms(fn)
-     INT (*fn)();
+     INT (*fn)(void *, void *);
 {
   YHEAPPTR tmp;
   
@@ -347,7 +347,7 @@ static VOID free_all_els(el)
 static HEAP_EL meld(e1,e2,fn)
      HEAP_EL e1;
      HEAP_EL e2;
-     INT (*fn)();
+     INT (*fn)(void *, void*);
 {
   if ( ! e1)
     return e2;
@@ -371,7 +371,7 @@ static HEAP_EL meld(e1,e2,fn)
 static HEAP_EL mesh(e1,e2,fn)
      HEAP_EL e1;
      HEAP_EL e2;
-     INT (*fn)();
+     INT (*fn)(void *, void *);
 {
   HEAP_EL tmp;
   

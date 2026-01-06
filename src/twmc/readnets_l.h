@@ -55,7 +55,7 @@ REVISIONS:  Feb  9, 1990 - expanded ASCII character set.
 #define END(v) (v-1 + sizeof(v) / sizeof( v[0] ) ) /* for table lookup */
 
 static INT screen() ;
-static void check_line_count() ;
+static void check_line_count(char *) ;
 
 static int yylook(void);
 static int yyback(int *p, int m);

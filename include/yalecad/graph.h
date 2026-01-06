@@ -32,9 +32,9 @@ typedef struct graph_edge *YEDGEPTR;
   Thus, the user edge weight function is optional and only
   should be used if the user need dynamic edge weights.
   -------------------------------------------------------------*/
-extern YGRAPHPTR Ygraph_init(P4(INT(*compare_node)(),
-                                INT(*compare_edge)(),
-                                INT(*user_edge_weight)(),
+extern YGRAPHPTR Ygraph_init(P4(INT(*compare_node)(void *, void*),
+                                INT(*compare_edge)(void *, void*),
+                                INT(*user_edge_weight)(void *),
                                 INT flags));
 /*
 Arguments:
@@ -99,7 +99,7 @@ Example:
 /*--------------------------------------------------
   Ygraph_edgeDelete: free edges from data structure
   --------------------------------------------------*/
-extern VOID Ygraph_edgeDelete(P3(YGRAPHPTR graph,YEDGEPTR  edge,VOID (*userEdgeFree)()));
+extern VOID Ygraph_edgeDelete(P3(YGRAPHPTR graph,YEDGEPTR  edge,VOID (*userEdgeFree)(void *)));
 
 /*-------------------------------------------------
   Ygraph_edgeInsert: insert an edge into the graph  
@@ -140,7 +140,7 @@ Example:
 /*---------------------------------------------
   empty all nodes and edge from the graph
   ---------------------------------------------*/
-VOID Ygraph_empty(P3(YGRAPHPTR graph,VOID (*nodeDelete)(),VOID (*edgeDelete)()));
+VOID Ygraph_empty(P3(YGRAPHPTR graph,VOID (*nodeDelete)(void *),VOID (*edgeDelete)(void *)));
 
 /*-------------------------------------------------
   Ygraph_nodeCount
@@ -247,7 +247,7 @@ extern VOIDPTR Ygraph_nodeData( P1( YNODEPTR node));
 /*--------------------------------------------------
   free and empty the graph
   --------------------------------------------------*/
-extern VOID Ygraph_free(P3(YGRAPHPTR graph,VOID (*nodeDelete)(),VOID (*edgeDelete)()));
+extern VOID Ygraph_free(P3(YGRAPHPTR graph,VOID (*nodeDelete)(void *),VOID (*edgeDelete)(void *)));
 
 /*-------------------------------------------------
   Ygraph_edgeEnumerate
@@ -353,7 +353,7 @@ VOID Ygraph_edgeIntervalPop(P1(YGRAPHPTR graph));
   free_node: free node from data structure
   --------------------------------------------------*/
 extern VOID Ygraph_nodeDelete(P4(YGRAPHPTR graph,YNODEPTR node,
-                         VOID (*nodeFree)(),VOID (*edgeFree)()));
+                         VOID (*nodeFree)(void *),VOID (*edgeFree)(void *)));
 
 /*-------------------------------------------------
   Ygraph_nodeVeriy: exercise node data structure
@@ -518,23 +518,23 @@ extern int Ygraph_verify(P1(YGRAPHPTR graph));
 /*------------------------------------------------------------
   Ygraph_dump: print graph stats and call user print functions
   ------------------------------------------------------------*/
-extern VOID Ygraph_dump(P3(YGRAPHPTR graph,VOID (*printNode)(),VOID (*printEdge)()));
+extern VOID Ygraph_dump(P3(YGRAPHPTR graph,VOID (*printNode)(void *),VOID (*printEdge)(void *)));
 
 /*---------------------------------------------------------
   Sets up the users draw functions for Ygraph_draw.
   ---------------------------------------------------------*/
-extern VOID Ygraph_drawFunctions(P3( YGRAPHPTR graph, VOID (*userNodeDraw)(), VOID (*userEdgeDraw)()));
+extern VOID Ygraph_drawFunctions(P3( YGRAPHPTR graph, VOID (*userNodeDraw)(void *, INT), VOID (*userEdgeDraw)(void *, INT)));
 
 /*---------------------------------------------------------
   Get the current edge weight function
   ---------------------------------------------------------*/
-extern INT (*Ygraph_getEdgeWeightFunction(P1(YGRAPHPTR graph)))();
+extern INT (*Ygraph_getEdgeWeightFunction(P1(YGRAPHPTR graph)))(void *);
 
 /*---------------------------------------------------------
   Set the current edge weight function
   ---------------------------------------------------------*/
 extern VOID Ygraph_setEdgeWeightFunction(P2(YGRAPHPTR graph,
-					    INT (*userEdgeWeight)()));
+					    INT (*userEdgeWeight)(void *)));
 
 /*---------------------------------------------------------
   Call the users drawing functions for all required nodes 

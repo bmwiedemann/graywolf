@@ -226,7 +226,7 @@ VOIDPTR data ;
   added level of indirection
   ---------------------------------------------------------------------*/
 YDSETPTR Ydset_init( compare_func )
-INT (*compare_func)() ;
+INT (*compare_func)(void*, void*) ;
 {
   YDSETPTR dset ; /* in reality this is a YTREEPTR not anymore! */
   
@@ -466,7 +466,7 @@ VOIDPTR data ;
   --------------------------------------------------------------*/
 VOID Ydset_free( dset , userDelete)
 YDSETPTR dset ;
-VOID (*userDelete)();
+VOID (*userDelete)(void *);
 {
   dsetS = dset ;
   dsetS->user_delete = userDelete ;
@@ -481,7 +481,7 @@ VOID (*userDelete)();
   -------------------------------------------------------------*/
 VOID Ydset_empty( dset , userDelete)
 YDSETPTR dset ;
-VOID (*userDelete)();
+VOID (*userDelete)(void *);
 {
   dsetS = dset ;
   dsetS->user_delete = userDelete ;
@@ -649,7 +649,7 @@ YDSETPTR dset ;
   ------------------------*/
 void Ydset_dump(dset,printFunc)
 YDSETPTR dset;
-VOID (*printFunc)();
+VOID (*printFunc)(void *);
 {
   VOIDPTR ptr ;
   INT count = 1;
@@ -735,7 +735,7 @@ BOOL startFlag;
   ------------------------*/
 void Ydset_dump_tree(dset,print_key)
 YDSETPTR dset;
-VOID (*print_key)();
+VOID (*print_key)(char *);
 {
   VOIDPTR ptr ;
   INT count = 1;

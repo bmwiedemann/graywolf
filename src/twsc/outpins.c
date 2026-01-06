@@ -99,14 +99,14 @@ static INT *left_edgeS ;
 static FILE *fpS ;
 static BOOL old_formatS = FALSE ;
 
-char *find_layer( /* pinname, layer */ ) ;
+char *find_layer( char *pinname, INT *layer );
 
-static void do_outpins();
-static void do_macropins();
-static void do_left_vertical_channel();
-static void do_right_vertical_channel();
-static void do_bottom_channel();
-static void do_top_channel();
+static void do_outpins(PINBOXPTR, INT);
+static void do_macropins(PINBOXPTR);
+static void do_left_vertical_channel(PINBOXPTR);
+static void do_right_vertical_channel(PINBOXPTR);
+static void do_bottom_channel(PINBOXPTR);
+static void do_top_channel(PINBOXPTR);
 
 void outpins()
 {
@@ -118,7 +118,6 @@ PADBOXPTR pp1, pp2 ;
 char filename[64] ;
 INT i , a , b , net , row , padside ;
 INT upFlag , downFlag , groupS_index ;
-extern char *strtok() ;
 
 if( old_formatS ){
     old_outpins() ;

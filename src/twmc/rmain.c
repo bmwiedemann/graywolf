@@ -63,10 +63,10 @@ void rmain( BOOL constraint_flag )
 {
   INT closegraphics() ;
   char filename[LRECL] ;
-  char *Yrelpath() ;
+  char *Yrelpath(char *, char *) ;
   char *pathname ;
   char *twdir ;       /* path of TimberWolf directory */
-  char *getenv() ;    /* used to get TWDIR environment variable */
+  char *getenv(const char *) ;    /* used to get TWDIR environment variable */
   FILE *fp ;
 
   /* first build .gpar file for global router */

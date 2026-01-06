@@ -73,8 +73,9 @@ extern INT *add_st_flagG ;
 
 /* external routines */
 extern INT cmpr_sx(), cmpr_lx(), cmpr_sy(), cmpr_ly() ;
-extern SEGBOX *makeseg() ;
-extern PINBOXPTR makeSTpt() , xmedianfun(), ymedianfun() ;
+extern PINBOXPTR makeSTpt(INT, PINBOXPTR, PINBOXPTR);
+PINBOXPTR xmedianfun( PINBOXPTR aptr, PINBOXPTR bptr, PINBOXPTR cptr );
+PINBOXPTR ymedianfun( PINBOXPTR aptr, PINBOXPTR bptr, PINBOXPTR cptr );
 
 /* static definitions */
 static PINBOXPTR nthptrS[30], sthptrS[30], wstptrS[30], estptrS[30] ;

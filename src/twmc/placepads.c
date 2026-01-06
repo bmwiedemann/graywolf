@@ -817,13 +817,12 @@ void call_place_pads()
   INT line ;
   INT numnets ;
   INT numtokens ;
-  INT closegraphics() ;
   INT find_numnets() ;
   BOOL abort ;
   char **tokens ;
   char *bufferptr ;
-  char *pathname, *Yrelpath() ;
-  char *twdir, *Ygetenv() ;
+  char *pathname, *Yrelpath(char *, char *) ;
+  char *twdir;
   char filename[LRECL] ;
   char buffer[LRECL] ;
   CELLBOXPTR cellptr ;

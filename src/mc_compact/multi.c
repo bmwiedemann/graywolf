@@ -65,14 +65,14 @@ static ERRORPTR multiS = NULL ;  /* list of multiple tile adjacencies */
 static VERTEXPTR vertex_listS = NIL( VERTEX_BOX *) ;  /* head of the list */
 
 
-static void preprocess_multi();
-static BOOL fix_tiles();
-static void add_to_multi_list();
-static BOOL find_tile();
-static void init_vertex_list();
+static void preprocess_multi(BOOL);
+static BOOL fix_tiles(COMPACTPTR, COMPACTPTR);
+static void add_to_multi_list(COMPACTPTR, COMPACTPTR);
+static BOOL find_tile(INT *, INT *, INT *, INT *);
+static void init_vertex_list(INT,INT,INT,INT);
 static void add_extra_points();
-static void swap();
-static void add_pt();
+static void swap(INT *a, INT *b);
+static void add_pt( INT, INT, INT );
 static void free_vertex_list();
 
 

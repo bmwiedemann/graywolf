@@ -199,8 +199,8 @@ static INT transTableS[5][8] = {  /* translate from old pad format */
 } ;
 
 
-static void layer_test();
-static void check_pin();
+static void layer_test(INT);
+static void check_pin(INT, INT, char*);
 
 /* ###################### END STATIC definitions ############################ */
 static void get_stat_hints()
@@ -882,7 +882,6 @@ INT xpos, ypos ;
 char *pinname ;
 {
     INT layer ;
-    char *find_layer() ;
     TIBOXPTR tptr ;   /* current tileptr */
 
     ERRORABORT() ;
@@ -1798,7 +1797,7 @@ void cleanup_readcells()
     }
 
     if( swappable_gates_existG ) {
-	Yhash_table_delete( swap_hash_tableS, (INT  (*)()) free_swap_data ) ;
+	Yhash_table_delete( swap_hash_tableS, (INT  (*)(void *)) free_swap_data ) ;
     }
 
     return ;

@@ -92,7 +92,6 @@ extern DOUBLE initialRowControlG ;
 extern DOUBLE ratioG;
 
 INT comparex() ;
-INT compute_attprcel() ;
 void from_middle();
 void from_beginning();
 void elim_nets(INT print_flag);

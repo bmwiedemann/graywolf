@@ -105,7 +105,7 @@ typedef struct bin_tree {
 
 typedef struct tree {
     BINTREEPTR root ;                 /* the root of the tree */
-    INT        (*compare_func)() ;    /* how to compare two keys */
+    INT        (*compare_func)(void*, void*) ;    /* how to compare two keys */
     INT        size;                  /* current size of tree */
     BINTREEPTR intervalPtr;           /* current position in interval search */
     BINTREEPTR searchPtr;             /* current position in search */
@@ -131,13 +131,13 @@ static BINTREEPTR tree_pred( P1(BINTREEPTR ptr) ) ;
 static void left_rotate( P2(YTREEPTR tree, BINTREEPTR x) ) ;
 static void right_rotate( P2(YTREEPTR tree, BINTREEPTR x) ) ;
 static void tree_free( P1(BINTREEPTR ptr) ) ;
-static void free_tree_and_data( P2(BINTREEPTR ptr, VOID (*userDelete)() ) ) ;
-static void tree_delete( P3(YTREEPTR tree, BINTREEPTR z, VOID (*userDelete)() ) ) ;
+static void free_tree_and_data( P2(BINTREEPTR ptr, VOID (*userDelete)(void *) ) ) ;
+static void tree_delete( P3(YTREEPTR tree, BINTREEPTR z, VOID (*userDelete)(void *) ) ) ;
 static void tree_dump( P4(YTREEPTR tree,BINTREEPTR ptr,
-    		    VOID (*print_key)(),INT printTab) ) ;
+    		    VOID (*print_key)(char *),INT printTab) ) ;
 
 YTREEPTR Yrbtree_init( compare_func )
-INT (*compare_func)() ;  /* user specifies key function */
+INT (*compare_func)(void*, void*) ;  /* user specifies key function */
 {
 
     YTREEPTR tree ;      /* the current tree being built */
@@ -169,7 +169,7 @@ static BINTREEPTR tree_search( tree, key )
 YTREEPTR tree ;
 char *key ;
 {
-    INT (*comp_func)() ;      /* current compare function */
+    INT (*comp_func)(void *, void*) ;      /* current compare function */
     BINTREEPTR ptr ;            /* current node in the tree */
     INT k ;                   /* test condition [-1,0,1] */
 
@@ -193,7 +193,7 @@ VOIDPTR Yrbtree_search( tree, key )
 YTREEPTR tree ;
 VOIDPTR key ;
 {
-    INT (*comp_func)() ;      /* current compare function */
+    INT (*comp_func)(void *, void*) ;      /* current compare function */
     BINTREEPTR ptr ;          /* current node in the tree */
     INT k ;
 
@@ -221,7 +221,7 @@ YTREEPTR tree ;
 VOIDPTR key ;
 INT func ;
 {
-    INT (*comp_func)() ;      /* current compare function */
+    INT (*comp_func)(void *, void*) ;      /* current compare function */
     BINTREEPTR ptr ;          /* current node in the tree */
     BINTREEPTR closest_ptr ;  /* current closest match in the tree */
     BINTREEPTR suc, pred ;    /* successor and predecessor for closest_ptr */
@@ -483,7 +483,7 @@ BINTREEPTR x ;
 static void tree_delete( tree, z, userDelete )
 YTREEPTR tree ;
 BINTREEPTR z ;
-VOID (*userDelete)();
+VOID (*userDelete)(void *);
 {
     BINTREEPTR w ;            /* a temporary pointer */
     BINTREEPTR x ;            /* a temporary pointer */
@@ -594,7 +594,7 @@ VOIDPTR data ;
     BINTREEPTR z ;          /* a temporary pointer */
     BINTREEPTR nil ;          /* a temporary pointer */
     BINTREEPTR ptr ;          /* a temporary pointer */
-    INT (*comp_func)() ;      /* current compare function */
+    INT (*comp_func)(void *, void*) ;      /* current compare function */
 
     if(!(data)){
 	M( ERRMSG, "Yrbtree_insert","No data given\n" ) ;
@@ -758,7 +758,7 @@ YTREEPTR tree;
 BOOL Yrbtree_delete( tree, key, userDelete )
 YTREEPTR tree ;
 VOIDPTR key ;
-VOID (*userDelete)();
+VOID (*userDelete)(void *);
 {
     BINTREEPTR z ;            /* a temporary pointer */
 
@@ -774,7 +774,7 @@ VOID (*userDelete)();
 
 BOOL Yrbtree_deleteCurrentInterval( tree, userDelete )
 YTREEPTR tree ;
-VOID (*userDelete)();
+VOID (*userDelete)(void *);
 {
     BINTREEPTR z ;            /* a temporary pointer */
     BINTREEPTR w ;            /* a temporary pointer */
@@ -805,7 +805,7 @@ VOID (*userDelete)();
 
 BOOL Yrbtree_deleteCurrentEnumerate( tree, userDelete )
 YTREEPTR tree ;
-VOID (*userDelete)();
+VOID (*userDelete)(void *);
 {
     BINTREEPTR z ;            /* a temporary pointer */
     BINTREEPTR w ;            /* a temporary pointer */
@@ -837,7 +837,7 @@ VOID (*userDelete)();
 static void tree_dump( tree, ptr, print_key, printTab )
 YTREEPTR tree ;
 BINTREEPTR ptr ;
-VOID (*print_key)() ;
+VOID (*print_key)(char *) ;
 INT printTab ;
 {
     INT  i ;
@@ -866,7 +866,7 @@ INT printTab ;
 
 VOID Yrbtree_dump( tree, print_key )
 YTREEPTR tree ;
-VOID (*print_key)() ;
+VOID (*print_key)(char *) ;
 {
     if( tree ){
         Yrbtree_verify(tree);
@@ -881,7 +881,7 @@ VOIDPTR low_key, high_key ;
 BOOL startFlag;
 {
     BINTREEPTR ptr ;                  /* remember where we are */
-    static INT (*comp_func)() ;       /* current compare function */
+    static INT (*comp_func)(void *, void*) ;       /* current compare function */
     BINTREEPTR y ;                    /* remember where we are */
 
     comp_func = tree->compare_func ;
@@ -934,7 +934,7 @@ INT Yrbtree_interval_size( tree, low_key, high_key )
 YTREEPTR tree ;
 VOIDPTR low_key, high_key ;
 {
-    static INT (*comp_func)() ;       /* current compare function */
+    static INT (*comp_func)(void *, void*) ;       /* current compare function */
     INT size ;			      /* number of element in interval */
     BINTREEPTR ptr ;                  /* remember where we are */
     BINTREEPTR y ;                    /* remember where we are */
@@ -1007,7 +1007,7 @@ YTREEPTR tree;
 VOID Yrbtree_interval_free( tree, low_key, high_key, userDelete )
 YTREEPTR tree ;
 VOIDPTR low_key, high_key ;
-VOID (*userDelete)();
+VOID (*userDelete)(void *);
 {
 
   VOIDPTR data ;
@@ -1036,7 +1036,7 @@ BINTREEPTR ptr ;
 
 static void free_tree_and_data( ptr, userDelete )
 BINTREEPTR ptr ;
-VOID (*userDelete)();
+VOID (*userDelete)(void *);
 {
 
     if( ptr->left != nilS ){
@@ -1053,7 +1053,7 @@ VOID (*userDelete)();
 
 VOID Yrbtree_free( tree, userDelete )
 YTREEPTR tree ;
-VOID (*userDelete)();
+VOID (*userDelete)(void *);
 {
     if( tree ){
 	Yrbtree_empty( tree,userDelete ) ;
@@ -1063,7 +1063,7 @@ VOID (*userDelete)();
 
 VOID Yrbtree_empty( tree, userDelete )
 YTREEPTR tree ;
-VOID (*userDelete)();
+VOID (*userDelete)(void *);
 {
   if( tree ){
     if (tree->root != nilS) {             /* does tree need to be emptied? */
@@ -1104,7 +1104,7 @@ YTREEPTR tree ;
     return (-1);
 } /* end Yrbtree_size */
 
-INT (*Yrbtree_get_compare( tree ))()
+INT (*Yrbtree_get_compare( tree ))(void *, void*)
 YTREEPTR tree;
 {
   return ( tree->compare_func );
@@ -1150,7 +1150,7 @@ INT Yrbtree_verify(tree)
 
 VOID Yrbtree_resort( tree, compare_func )
 YTREEPTR tree ;
-INT (*compare_func)() ;  /* user specifies key function */
+INT (*compare_func)(void*, void*) ;  /* user specifies key function */
 {
     BINTREEPTR ptr ;          /* remember where we are */
     YTREEPTR new_tree ;       /* the new tree being built */
@@ -1185,7 +1185,7 @@ INT (*compare_func)() ;  /* user specifies key function */
 
 YTREEPTR Yrbtree_copy( tree, compare_func )
 YTREEPTR tree ;
-INT (*compare_func)() ;  /* user specifies key function */
+INT (*compare_func)(void*, void*) ;  /* user specifies key function */
 {
     BINTREEPTR ptr ;          /* remember where we are */
     YTREEPTR new_tree ;       /* the new tree being built */

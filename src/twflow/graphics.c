@@ -291,7 +291,6 @@ ADJPTR get_edge_from_user( obj, direction )
 {
   ADJPTR adjptr ;
   ADJPTR start_edge ;
-  ADJPTR findEdge() ;
   INT edge_count ;
   char *answer ;
 
@@ -404,7 +403,6 @@ ADJPTR get_edge_from_user( obj, direction )
   BOOL direction ;
 {
   ADJPTR adjptr ;
-  ADJPTR findEdge() ;
   INT node1, node2 ;
   char reply[LRECL] ;
 
@@ -448,7 +446,6 @@ ADJPTR make_decision( obj, direction )
   BOOL direction ;
 {
   ADJPTR adjptr ;
-  ADJPTR get_edge_from_user() ;
 
   if( promptS ){
     adjptr = get_edge_from_user( obj, direction ) ;

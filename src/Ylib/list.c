@@ -143,7 +143,7 @@ YLIST Ylist_create()
 **************************************************************************/
 
 YLIST Ylist_create_with_parms(comp)
-INT (*comp)();
+INT (*comp)(void *, void*);
 {
   YLIST list = allocate_list();
 
@@ -398,7 +398,7 @@ YLIST list;
 VOID Ylist_delete(list, el, user_delete)
      YLIST list;
      YLIST_EL el;
-     INT (*user_delete)();
+     INT (*user_delete)(void *);
 {
   if (el->prev)
     el->prev->next = el->next;
@@ -433,7 +433,7 @@ VOID Ylist_delete(list, el, user_delete)
 BOOL Ylist_find_and_delete(list, data, user_delete )
      YLIST list;
      VOIDPTR data;
-     INT (*user_delete)();
+     INT (*user_delete)(void *);
 {
   YLIST_EL el;
   BOOL found_it = FALSE;

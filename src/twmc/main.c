@@ -133,7 +133,7 @@ int main(int argc, char ** argv)
   char    filename[LRECL],
   arguments[LRECL], /* pointer to argument options */
   *ptr,             /* pointer to argument options */
-  *Ystrclone() ;
+  *Ystrclone(char *) ;
   INT     yaleIntro(),
           attempts,
           arg_count ;       /* argument counter */
@@ -141,8 +141,8 @@ int main(int argc, char ** argv)
           rememberPenal,
           rememberRand ;
   BOOL    get_arg_string( P1(char *arguments) ) ;
-  DOUBLE  calc_init_lapFactor() ,
-          calc_init_timeFactor() ,
+  DOUBLE  calc_init_lapFactor(DOUBLE, DOUBLE) ,
+          calc_init_timeFactor(DOUBLE, DOUBLE) ,
           calc_init_coreFactor() ,
           analyze() ,
           totFunc,

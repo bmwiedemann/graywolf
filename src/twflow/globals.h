@@ -156,4 +156,12 @@ EXTERN BOOL autoflowG ;          /* whether autoflow is enabled */
 EXTERN BOOL problemsG ;          /* whether problems were encountered */
 EXTERN BOOL tomusG ;             /* TRUE if called from partitioning */
 
+
+ADJPTR findEdge(INT, INT, BOOL);
+ADJPTR get_edge_from_user( OBJECTPTR obj, BOOL direction );
+ADJPTR make_decision( OBJECTPTR obj, BOOL direction );
+FILE *find_flow_file( BOOL general_mode, BOOL debug, char * filename );
+char *Ygetenv(char *);
+char *Yfixpath(char *, BOOL);
+
 #endif /* GLOBALS_H */

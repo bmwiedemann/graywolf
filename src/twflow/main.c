@@ -92,9 +92,7 @@ int main(int argc, char ** argv )
 
   char        filename[LRECL] ;    /* buffer for filename */
   char        *ptr ;               /* argument pointer */
-  char        *Ygetenv() ;         /* get environment variable */
   FILE        *fp ;                /* file pointer */
-  FILE        *find_flow_file() ;  /* return pointer to flow file */
   BOOL        debug ;              /* TRUE if debug on */
   BOOL        general_mode ;       /* TRUE if top level user flow */
   BOOL        lock ;               /* whether to create a lock file */

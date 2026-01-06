@@ -185,4 +185,7 @@ EXTERN  BOOL     memoryG ;        /* try to remember last state */
 EXTERN  BOOL     no_outputG ;     /* when TRUE no .blk file */
 /* ********************** end global variables ******************** */
 
+
+void draw_the_data();
+
 #endif /* GLOBALS_H */

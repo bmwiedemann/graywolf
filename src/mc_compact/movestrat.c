@@ -66,9 +66,9 @@ REVISIONS:  Oct 24, 1988 - fixed +1 error.  Now check for graph
     */
 
 
-static int find_bound();
-static int findxerror();
-static int findyerror();
+static int find_bound(COMPACTPTR, int,int);
+static int findxerror(COMPACTPTR *, COMPACTPTR *);
+static int findyerror(COMPACTPTR *, COMPACTPTR *);
 
 void update_cell_tiles(int cell, int deltax, int deltay );
 

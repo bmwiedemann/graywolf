@@ -268,8 +268,7 @@ YYSTYPE yyvs[YYSTACKSIZE];
 
 
 static void free_net_data();
-static void bad_net();
-char *Ystrclone();
+static void bad_net(char *, BOOL);
 void check_paths();
 void build_path_array();
 void add_paths_to_cells();
@@ -306,7 +305,7 @@ FILE *fp ;
     init_net_set() ;
     add_paths_to_cells() ;
     /* free hash table */
-    Yhash_table_delete( net_hash_tableS , (INT  (*)()) free_net_data ) ;
+    Yhash_table_delete( net_hash_tableS , (INT  (*)(void *)) free_net_data ) ;
 
 } /* end readnets */
 
@@ -555,7 +554,7 @@ yyparse()
     register int yym, yyn, yystate;
 #if YYDEBUG
     register char *yys;
-    extern char *getenv();
+    extern char *getenv(const char *);
 
     if (yys = getenv("YYDEBUG"))
     {

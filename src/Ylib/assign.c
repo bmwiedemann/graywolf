@@ -63,12 +63,12 @@ static INT *h4S = (INT *) NULL ;
 static INT *h5S = (INT *) NULL ;
 static INT *h6S = (INT *) NULL ;
 
-static void initassign();
-static void shortestpath();
-static void augmentation();
+static void initassign(INT[], INT[], INT, INT);
+static void shortestpath(INT[], INT[], INT[], INT[], INT[], INT[], INT, INT *, INT *, INT, INT);
+static void augmentation(INT[], INT, INT);
 static void transformation( INT ys[], INT yt[], INT dplus[], INT dminus[], INT d, int m, int n );
-static INT *allocatevector() ;
-static INT **allocatematrix() ;
+static INT *allocatevector(INT) ;
+static INT **allocatematrix(INT, INT) ;
 
 INT *Yassign( cost_matrix, m, n )
 INT  **cost_matrix ;

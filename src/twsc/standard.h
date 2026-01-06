@@ -336,6 +336,7 @@ EXTERN DOUBLE timeFactorG ;
 extern void init_table( P1(void) ) ;
 extern BOOL acceptt( P3(INT d_wire,INT d_time,INT d_penal) ) ;
 extern BOOL accept_greedy( P3(INT d_wire,INT d_time,INT d_penal) ) ;
-
+extern char *find_layer(char *pinname, INT *layer);
+extern INT compute_attprcel(INT);
 
 #endif /* YSTANDARD_H */

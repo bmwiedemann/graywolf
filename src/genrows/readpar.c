@@ -65,8 +65,8 @@ REVISIONS:  Sat Feb 23 00:35:01 EST 1991 - added wildcarding.
 static BOOL abortS = FALSE ;
 
 
-static void err_msg(); 
-static void get_defaults();
+static void err_msg(char *); 
+static void get_defaults(BOOL, BOOL);
 static int getnumRows();
 
 

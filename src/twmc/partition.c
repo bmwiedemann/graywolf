@@ -120,10 +120,10 @@ void config_rows()
 {
   DOUBLE read_par_file() ;     /* get default from user */
   INT left, right, bottom, top;/* core area */
-  char *Yrelpath() ;
+  char *Yrelpath(char *, char *) ;
   char *pathname ;
   char *twdir ;       /* path of TimberWolf directory */
-  char *getenv() ;    /* used to get TWDIR environment variable */
+  char *getenv(const char *) ;    /* used to get TWDIR environment variable */
   char filename[LRECL] ;
   BOOL stateSaved = FALSE ; /* whether need to restore state */
   BOOL get_batch_mode() ;   /* find out whether we are in batch mode */

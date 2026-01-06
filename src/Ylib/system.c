@@ -99,7 +99,7 @@ char *files ;
 char *Ygetenv( env_var )
 char *env_var ;
 {
-    char *getenv() ;
+    char *getenv(const char*) ;
 
     return( (char *) getenv( env_var ) ) ;
 

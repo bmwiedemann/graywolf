@@ -83,10 +83,9 @@ static INT  output_typeS ;      /* describe the type of circuit */
 
 
 
-static void output_pin();
-static INT find_cell();
-static void process_analog_net();
-static INT find_cell();
+static void output_pin(PINBOXPTR);
+static INT find_cell(INT);
+static void process_analog_net(NETBOXPTR);
 static void output_matches();
 
 

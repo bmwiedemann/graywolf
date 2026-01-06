@@ -76,11 +76,12 @@ static DOUBLE best_areaS = 1.0E30 ;
 
 static void x_center();
 static void calc_xslacks( int cur_cell );
-static void update_xslacks();
+static void update_xslacks(COMPACTPTR);
 static void y_center();
 static void calc_yslacks( int cur_cell );
-static void update_yslacks();
-static INT sortby_xslack();
+static void update_yslacks(COMPACTPTR);
+static INT sortby_xslack(CELLBOXPTR*, CELLBOXPTR*);
+static INT sortby_yslack(CELLBOXPTR *cellA , CELLBOXPTR *cellB);
 
 
 #define HEURISTIC1
@@ -220,7 +221,6 @@ static void x_center()
 		   remainder,
 		   xmin,  xmax,
 		   min, max,
-    		   sortby_xslack(),
 		   delta_move ;
     INT            newpos ;
     COMPACTPTR     boxptr ;
@@ -548,7 +548,6 @@ static void y_center()
 		   min,   max,
 		   ymin,  ymax,
 		   delta_move ;
-    INT		   sortby_yslack();
     INT            newpos ;
     COMPACTPTR     boxptr ;
     NODEPTR        nptr ;

@@ -103,8 +103,8 @@ INT  numC ;
 char **desiredColors ;
 {
 
-    char *Yfixpath() ;
-    char *Ygetenv() ;
+    char *Yfixpath(char *, BOOL) ;
+    char *Ygetenv(char *) ;
 
     if(!(dirNameS = Ygetenv( "DATADIR" ))){
 	/* find fullpathname of data directory */

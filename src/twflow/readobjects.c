@@ -345,7 +345,7 @@ yyparse()
     register int yym, yyn, yystate;
 #if YYDEBUG
     register char *yys;
-    extern char *getenv();
+    extern char *getenv(const char *);
 
     if (yys = getenv("YYDEBUG"))
     {

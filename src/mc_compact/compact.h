@@ -339,4 +339,5 @@ EXTERN INT ygridG ;       /* force cells to given y grid */
 EXTERN INT xspaceG ;      /* xspacing between tiles of different cells */
 EXTERN INT yspaceG ;      /* yspacing between tiles of different cells */
 
+
 #endif /* COMPACT_H */

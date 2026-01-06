@@ -85,17 +85,15 @@ static BOOL addptS = FALSE ;  /* whether to add points to figures or not*/
 
 
 
-static INT find_next_state() ;
-static INT remove_redundant_points() ; 
-static INT find_next_state();
-static INT sortbyXY();
-static INT sortbyYX();
-static INT sortbyorder();
-static INT remove_redundant_points(); 
-static void add_vpts();
-static void chek_vpt();
-static void add_hpts();
-static void chek_hpt();
+static INT find_next_state(INT, POINTPTR, POINTPTR*) ;
+static INT remove_redundant_points(POINTPTR *) ; 
+static INT sortbyXY(POINTPTR *, POINTPTR *);
+static INT sortbyYX(POINTPTR *, POINTPTR *);
+static INT sortbyorder(POINTPTR *, POINTPTR *);
+static void add_vpts(INT);
+static void chek_vpt(POINTPTR,POINTPTR,POINTPTR,POINTPTR);
+static void add_hpts(INT);
+static void chek_hpt(POINTPTR,POINTPTR,POINTPTR,POINTPTR);
 
 void dump_pts( POINTPTR *pt );
 
@@ -147,9 +145,9 @@ YBUSTBOXPTR unbust()
 
      POINTPTR cur_pt ;  /* current point record */
      POINTPTR next_pt ; /* next point record */
-     INT sortbyXY() ;   /* sort horizontal points */
-     INT sortbyYX() ;   /* sort vertical points */
-     INT sortbyorder() ;/* final sort */
+     INT sortbyXY(POINTPTR *, POINTPTR *) ;   /* sort horizontal points */
+     INT sortbyYX(POINTPTR *, POINTPTR *) ;   /* sort vertical points */
+     INT sortbyorder(POINTPTR *, POINTPTR *) ;/* final sort */
      INT i ;            /* counter */
      INT count ;            /* counter */
      INT cur_state ;    /* current state */

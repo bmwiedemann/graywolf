@@ -85,7 +85,7 @@ static DOUBLE bdylengthS ;
 
 
 
-static void check_routing();
+static void check_routing(INT *);
 
 
 

@@ -74,7 +74,7 @@ INT check_connectivity(INT net );
 
 /* global variable references */
 extern BOOL connectFlagG ;
-PINBOXPTR depth_first_search() ;
+PINBOXPTR depth_first_search(PINBOXPTR, PINBOXPTR, PINBOXPTR, SEGBOXPTR, SEGBOXPTR) ;
 
 /* static definitions */
 static INT *segcountS ;

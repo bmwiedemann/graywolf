@@ -59,6 +59,7 @@ REVISIONS:  Apr 25, 1989 - added graphics loop to program.
 #include <yalecad/message.h>
 #include <yalecad/draw.h>
 #include <yalecad/colors.h>
+#include <yalecad/system.h>
 #include <yalecad/debug.h>
 #include <compact.h>
 
@@ -90,14 +91,14 @@ static BOOL drawChanGraphS = TRUE ;
 static INT  zspanS ;
 
 void draw_changraph();
+void draw_the_data();
 
 void init_graphics( argc, argv, windowId )
 INT argc, windowId ;
 char *argv[] ;
 {
-    char *host, *Ygetenv() ;
+    char *host;
     int  xpandx, xpandy ;
-    void draw_the_data() ;
 
     /* we need to find host for display */
     if(!(host = Ygetenv("DISPLAY"))) {
@@ -393,7 +394,7 @@ void process_graphics()
     BOOL ok ;           /* loop until this value is true */
     BOOL movedCell ; /* lets us know whether we have to update cellbins */
     INFOPTR stretch_edge ; /* the edge to be ref. for stretch */
-    INFOPTR get_closest_edge() ;
+    INFOPTR get_closest_edge(INT, INT) ;
 
     /* data might have changed so show user current config */
     /* any function other that the draw controls need to worry about */

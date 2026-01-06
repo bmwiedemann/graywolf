@@ -198,12 +198,12 @@ static PINBOXPTR pingroupS ;   /* current pin group record              */
 static ANALOGPTR analogS ;     /* current analog record                 */
 static SOFTBOXPTR spinptrS ;   /* current softpin record                */
 static INSTBOXPTR instS ;      /* pointer to current inst record        */
-PINBOXPTR findTerminal() ;
+PINBOXPTR findTerminal(char *, INT) ;
 /* ################## END STATIC definitions ########################## */
 
 
 
-static void check_pos();
+static void check_pos(char *, INT, INT);
 
 
 

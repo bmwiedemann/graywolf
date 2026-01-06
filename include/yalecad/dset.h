@@ -17,8 +17,8 @@ REVISIONS:  Sun Dec  8 23:30:16 EST 1991 - removed indirection
 
 typedef struct ydsetrec {
     YTREEPTR dtree ;            /* rbtree holding sets */
-    INT (*compare_func)() ;	/* how to compare functions in rbtree */
-    VOID (*user_delete)() ;	/* how to delete functions in rbtree */
+    INT (*compare_func)(void *, void*) ;	/* how to compare functions in rbtree */
+    VOID (*user_delete)(void *) ;	/* how to delete functions in rbtree */
     YTREEPTR superset_tree ;	/* tree to store the superset */
     YTREEPTR subset_tree ;	/* tree to store the subsets */
     YTREEPTR parent_tree ;	/* tree to store the parents */
@@ -29,7 +29,7 @@ typedef struct ydsetrec {
   NOTE that the users comparison function will be similar to 
   comparison function used in the rbtree package.
   ---------------------------------------*/
-extern YDSETPTR Ydset_init( P1(INT (*compare_func)() ) ) ;
+extern YDSETPTR Ydset_init( P1(INT (*compare_func)(void *, void*) ) ) ;
 /*
 Function:
     Initialize the union/find routines.  Returns back a set.
@@ -44,7 +44,7 @@ Function:
   Free all elements in the set but leaves the set intact
   This may be used recursively.
   ---------------------------------------*/
-extern VOID Ydset_empty( P2(YDSETPTR set,VOID (*userDelete)() ) );
+extern VOID Ydset_empty( P2(YDSETPTR set,VOID (*userDelete)(void *) ) );
 /*
   free all elements of a superset.  Function userDelete is applied to user data.
 */
@@ -103,7 +103,7 @@ VOIDPTR Ydset_find_set( P2( YDSETPTR dset, VOIDPTR data ));
   Free all elements in the set and the set.
   This can be used recursively.
   ---------------------------------------*/
-extern VOID Ydset_free( P2(YDSETPTR set,VOID (*userDelete)() ) );
+extern VOID Ydset_free( P2(YDSETPTR set,VOID (*userDelete)(void *) ) );
 /*
   free the entire superset.  Function userDelete is applied to user data.
 */
@@ -148,7 +148,7 @@ extern INT Ydset_verify( P1(YDSETPTR set));
 /*------------------------
   Ydset_dump
   ------------------------*/
-extern void Ydset_dump(P2( YDSETPTR set, VOID (*printFunc)() ) );
+extern void Ydset_dump(P2( YDSETPTR set, VOID (*printFunc)(void *) ) );
 
 #endif /* YDSET_H */
 

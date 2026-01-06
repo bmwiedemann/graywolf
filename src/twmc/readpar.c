@@ -101,9 +101,9 @@ static INT gridYS = INT_MIN ;
 
 
 static void init_read_par();
-static void readparam();
+static void readparam(INT);
 static void process_readpar();
-static void err_msg();
+static void err_msg(char *);
 
 
 

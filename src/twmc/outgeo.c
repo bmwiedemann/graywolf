@@ -76,7 +76,7 @@ REVISIONS:  Jul 30, 1988 - made compile switch for blocking pads.
 
 
 
-static void store_pad_loc();
+static void store_pad_loc(CELLBOXPTR, INT, INT, INT, INT);
 
 
 

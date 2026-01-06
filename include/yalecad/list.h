@@ -25,7 +25,7 @@ static char Ylist_h_SID[] = "@(#) list.h Yale Version 1.7 12/9/91" ;
 *****************************************************************************/
 
 typedef struct ylist {
-  INT (*comp)();
+  INT (*comp)(void *, void*);
   INT size;
   struct ylist_el *first, *last;
   struct ylist *next;
@@ -226,7 +226,7 @@ typedef struct ylist_el {
  *  									*
  ************************************************************************/
 extern YLIST Ylist_create();
-extern YLIST Ylist_create_with_parms(P1(INT (*comp)()));
+extern YLIST Ylist_create_with_parms(P1(INT (*comp)(void *, void*)));
 extern VOID Ylist_enqueue(P2(YLIST list, VOIDPTR data));
 extern VOID Ylist_push(P2(YLIST list, VOIDPTR data));
 extern VOID Ylist_insert_after(P3(YLIST list, YLIST_EL item, VOIDPTR data));
@@ -234,8 +234,8 @@ extern VOID Ylist_insert_before(P3(YLIST list, YLIST_EL item, VOIDPTR data));
 extern VOID Ylist_insert_in_order(P2(YLIST list, VOIDPTR data));
 extern VOIDPTR  Ylist_dequeue(P1(YLIST));
 extern VOIDPTR  Ylist_pop(P1(YLIST));
-extern VOID Ylist_delete(P3(YLIST, YLIST_EL, INT (*user_delete)() ));
-extern BOOL Ylist_find_and_delete(P3(YLIST list,VOIDPTR data,INT (*user_delete)()));
+extern VOID Ylist_delete(P3(YLIST, YLIST_EL, INT (*user_delete)(void *) ));
+extern BOOL Ylist_find_and_delete(P3(YLIST list,VOIDPTR data,INT (*user_delete)(void *)));
 extern YLIST Ylist_sort(P1(YLIST list));
 extern VOID Ylist_append(P2(YLIST l1, YLIST l2));
 extern VOID Ylist_clear(P1(YLIST list));

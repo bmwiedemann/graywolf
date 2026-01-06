@@ -12,7 +12,7 @@ REVISIONS:
 #ifndef RBTREE_H
 typedef struct tree {
     char       *root ;                  /* the root of the tree */
-    INT        (*compare_func)() ;     /* how to compare two keys */
+    INT        (*compare_func)(void*, void*) ;     /* how to compare two keys */
     INT        offset ;                /* how to get the key */
 } YTREEBOX, *YTREEPTR ;
 #endif
@@ -28,7 +28,7 @@ typedef struct tree {
 }
 
 /* ******************* BINARY TREE INCLUDE FILES ****************** */
-extern YTREEPTR Ytree_init( P2(INT compare_func(), INT offset ) ) ;
+extern YTREEPTR Ytree_init( P2(INT compare_func(void*, void*), INT offset ) ) ;
 /* 
 Arguments:
     INT compare_func() ;
